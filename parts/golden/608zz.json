@@ -1,0 +1,70 @@
+{
+ "part": "bearing",
+ "params": {
+  "designation": "608zz"
+ },
+ "units": "mm",
+ "volume_mm3": 1658.9783,
+ "mass_g": 13.023,
+ "density_g_cm3": 7.85,
+ "bbox_mm": [
+  22.0,
+  22.0,
+  7.0
+ ],
+ "solids": 14,
+ "kind": "bearing",
+ "designation": "608",
+ "seal": "zz",
+ "bore_mm": 8,
+ "outer_diameter_mm": 22,
+ "width_mm": 7,
+ "geometry": "bd_warehouse",
+ "catalogue_mass_g": 12,
+ "checks": [
+  {
+   "name": "valid_solid",
+   "ok": true,
+   "solids": 14
+  },
+  {
+   "name": "positive_volume",
+   "ok": true,
+   "volume_mm3": 1658.9783
+  },
+  {
+   "name": "bbox",
+   "ok": true,
+   "expected": [
+    22,
+    22,
+    7
+   ],
+   "actual": [
+    22.0,
+    22.0,
+    7.0
+   ],
+   "tol_mm": 0.05
+  },
+  {
+   "name": "mass_vs_catalogue",
+   "ok": true,
+   "expected_g": 12,
+   "actual_g": 13.023,
+   "tol": "35%"
+  },
+  {
+   "name": "bore_clear",
+   "ok": true,
+   "bore_mm": 8
+  }
+ ],
+ "generator": {
+  "hwparts": "0.1.0",
+  "build123d": "0.11.1"
+ },
+ "files": {
+  "step": "608zz.step"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "part": "standoff",
+ "params": {
+  "size": "M3",
+  "body_length": 10,
+  "flats": 5,
+  "male_length": 6,
+  "female_depth": 6,
+  "preset": "R30-3001002",
+  "threads": false
+ },
+ "units": "mm",
+ "volume_mm3": 229.4654,
+ "mass_g": 1.9505,
+ "density_g_cm3": 8.5,
+ "bbox_mm": [
+  5.7735,
+  5.0,
+  16.0
+ ],
+ "solids": 1,
+ "kind": "standoff",
+ "size": "M3-0.5",
+ "body_length_mm": 10.0,
+ "flats_mm": 5.0,
+ "male_length_mm": 6.0,
+ "female_depth_mm": 6.0,
+ "tap_drill_mm": 2.5,
+ "overall_length_mm": 16.0,
+ "preset": "R30-3001002",
+ "threaded_geometry": false,
+ "material": "brass",
+ "checks": [
+  {
+   "name": "valid_solid",
+   "ok": true,
+   "solids": 1
+  },
+  {
+   "name": "positive_volume",
+   "ok": true,
+   "volume_mm3": 229.4654
+  },
+  {
+   "name": "overall_length",
+   "ok": true,
+   "expected": 16.0,
+   "actual": 16.0
+  }
+ ],
+ "generator": {
+  "hwparts": "0.1.0",
+  "build123d": "0.11.1"
+ },
+ "files": {
+  "step": "R30-3001002.step"
+ }
+}

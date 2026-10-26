@@ -1,0 +1,50 @@
+{
+ "part": "nut",
+ "params": {
+  "size": "M4",
+  "kind": "hex",
+  "threads": false
+ },
+ "units": "mm",
+ "volume_mm3": 95.2341,
+ "mass_g": 0.7476,
+ "density_g_cm3": 7.85,
+ "bbox_mm": [
+  8.0809,
+  7.0,
+  3.2
+ ],
+ "solids": 1,
+ "kind": "nut",
+ "nut": "hex",
+ "standard": "iso4032",
+ "size": "M4-0.7",
+ "thickness_mm": 3.2000000000000006,
+ "across_corners_mm": 8.08290376865476,
+ "threaded_geometry": false,
+ "checks": [
+  {
+   "name": "valid_solid",
+   "ok": true,
+   "solids": 1
+  },
+  {
+   "name": "positive_volume",
+   "ok": true,
+   "volume_mm3": 95.2341
+  },
+  {
+   "name": "thickness",
+   "ok": true,
+   "expected": 3.2000000000000006,
+   "actual": 3.2
+  }
+ ],
+ "generator": {
+  "hwparts": "0.1.0",
+  "build123d": "0.11.1"
+ },
+ "files": {
+  "step": "m4_nut.step"
+ }
+}

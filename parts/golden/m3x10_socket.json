@@ -1,0 +1,62 @@
+{
+ "part": "screw",
+ "params": {
+  "size": "M3",
+  "length": 10.0,
+  "head": "socket",
+  "standard": null,
+  "threads": false
+ },
+ "units": "mm",
+ "volume_mm3": 116.2699,
+ "mass_g": 0.9127,
+ "density_g_cm3": 7.85,
+ "bbox_mm": [
+  5.68,
+  5.68,
+  13.0
+ ],
+ "solids": 1,
+ "kind": "screw",
+ "head": "socket",
+ "standard": "iso4762",
+ "size": "M3-0.5",
+ "length_mm": 10.0,
+ "head_height_mm": 3.0000001,
+ "head_diameter_mm": 5.680000146619822,
+ "threaded_geometry": false,
+ "standard_length_range_mm": [
+  5.0,
+  30.0
+ ],
+ "checks": [
+  {
+   "name": "valid_solid",
+   "ok": true,
+   "solids": 1
+  },
+  {
+   "name": "positive_volume",
+   "ok": true,
+   "volume_mm3": 116.2699
+  },
+  {
+   "name": "overall_length",
+   "ok": true,
+   "expected": 13.0000001,
+   "actual": 13.0
+  },
+  {
+   "name": "shank_diameter",
+   "ok": true,
+   "nominal": 3.0
+  }
+ ],
+ "generator": {
+  "hwparts": "0.1.0",
+  "build123d": "0.11.1"
+ },
+ "files": {
+  "step": "m3x10_socket.step"
+ }
+}
