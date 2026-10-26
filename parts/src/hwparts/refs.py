@@ -1,0 +1,47 @@
+"""Turn `library:<id>` / `part:<name>?k=v&...` references into local files.
+
+Optional reserved key `_fmt` (step|stl) picks the output format:
+    library:rpi4-model-b            -> the catalogued STEP (LFS-fetched on demand)
+    library:rpi4-model-b?_fmt=stl   -> STEP converted to STL, cached by sha256
+    part:screw?size=M3&length=10    -> generated STEP, cached by (part, params, hwparts version)
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from urllib.parse import parse_qsl
+
+from . import core, library
+from .paths import CACHE
+
+
+def parse(ref: str) -> tuple[str, str, dict[str, str]]:
+    scheme, _, rest = ref.partition(":")
+    if scheme not in ("library", "part") or not rest:
+        raise ValueError(f"bad ref {ref!r}; use library:<id> or part:<name>?k=v&...")
+    name, _, query = rest.partition("?")
+    return scheme, name, dict(parse_qsl(query, keep_blank_values=True))
+
+
+def resolve(ref: str, fmt: str | None = None) -> Path:
+    scheme, name, q = parse(ref)
+    fmt = (q.pop("_fmt", None) or fmt)
+    if scheme == "library":
+        src = library.path(name)
+        if fmt in (None, library.get(name)["format"].lower()):
+            return src
+        out = CACHE / "converted" / f"{library.get(name)['sha256'][:16]}.{fmt}"
+        if not out.exists():
+            from build123d import export_stl, import_step
+            out.parent.mkdir(parents=True, exist_ok=True)
+            export_stl(import_step(str(src)), str(out))
+        return out
+    fmt = fmt or "step"
+    from . import bearing, fastener, gear, standoff  # noqa: F401 - register parts
+    params = core.coerce(name, q)
+    key = core.cache_key(name, params)
+    out = CACHE / "parts" / key / f"{name}.{fmt}"
+    if not out.exists():
+        r = core.make(name, **params)
+        core.write(r, out.parent, stem=name)
+    return out
