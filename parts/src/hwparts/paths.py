@@ -29,6 +29,7 @@ def root() -> Path:
         env2 = {**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"}
         subprocess.run(["git", "clone", "-q", "--depth", "1", f"https://github.com/{REPO}.git", str(clone)],
                        check=True, env=env2)
+        subprocess.run(["git", "lfs", "install", "--local"], cwd=clone, check=True, stdout=subprocess.DEVNULL)
     return clone
 
 
@@ -39,4 +40,6 @@ def fetch_lfs(path: Path) -> Path:
     r = root()
     subprocess.run(["git", "lfs", "pull", f"--include={path.relative_to(r)}"], cwd=r, check=True,
                    stdout=subprocess.DEVNULL)
+    if path.read_bytes()[:40].startswith(b"version https://git-lfs"):
+        raise RuntimeError(f"LFS content for {path} could not be fetched (git lfs / repo access?)")
     return path
