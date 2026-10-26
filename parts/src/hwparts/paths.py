@@ -11,7 +11,7 @@ CACHE = Path(os.environ.get("HW_ASSETS_CACHE", Path.home() / ".cache" / "hw-asse
 
 
 def _is_root(p: Path) -> bool:
-    return (p / "library" / "catalog.json").is_file()
+    return (p / "parts" / "pyproject.toml").is_file()
 
 
 def root() -> Path:

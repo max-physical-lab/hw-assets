@@ -1,0 +1,1438 @@
+[
+ {
+  "id": "alu-extrusion-2020-l200",
+  "name": "Aluminium extrusion 20x20 L200",
+  "format": "STEP",
+  "file": "structure/alu-extrusion-2020-l200.step",
+  "units": "mm",
+  "size_bytes": 162096,
+  "sha256": "589c51fef8cb9c435f2e9d4a276bb8a0debc79872ef7ab46aec42502f5fffae7",
+  "bbox_mm": [
+   20.0,
+   20.0,
+   200.0
+  ],
+  "solids": 1,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2020",
+   "extrusion",
+   "profile"
+  ]
+ },
+ {
+  "id": "bearing-608zz-vendor",
+  "name": "608ZZ bearing (supplier STEP)",
+  "format": "STEP",
+  "file": "bearings/bearing-608zz-vendor.step",
+  "units": "mm",
+  "size_bytes": 562446,
+  "sha256": "f53a9e8405db534d556e2a84edc5add2b756d9ccc025d60a147b025f6cf71a4f",
+  "bbox_mm": [
+   22.0,
+   7.0,
+   22.0
+  ],
+  "solids": 3,
+  "source": "supplier STEP used by stewart-platform-2-0",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "608",
+   "608zz",
+   "bearing"
+  ]
+ },
+ {
+  "id": "driver-57-closed-loop",
+  "name": "57 closed-loop stepper driver",
+  "format": "STEP",
+  "file": "motors/driver-57-closed-loop.step",
+  "units": "mm",
+  "size_bytes": 5897045,
+  "sha256": "8a1edf19763f5a6f3ce9b7f1a4cd1019534c459f539f020f90b598c03cfe1103",
+  "bbox_mm": [
+   57.0,
+   21.0,
+   57.0
+  ],
+  "solids": 8,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "57mm",
+   "driver",
+   "stepper"
+  ]
+ },
+ {
+  "id": "dupont-jumper-f-f",
+  "name": "Dupont jumper wire F-F",
+  "format": "STEP",
+  "file": "electronics/dupont-jumper-f-f.step",
+  "units": "mm",
+  "size_bytes": 124416,
+  "sha256": "c93b591af9495e54ca8a3409824b871d14af159134c6e8421abd9027e01e5ffd",
+  "bbox_mm": [
+   2.54,
+   2.787,
+   172.0
+  ],
+  "solids": 5,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "dupont",
+   "jumper",
+   "wire"
+  ]
+ },
+ {
+  "id": "dupont-jumper-f-m",
+  "name": "Dupont jumper wire F-M",
+  "format": "STEP",
+  "file": "electronics/dupont-jumper-f-m.step",
+  "units": "mm",
+  "size_bytes": 265744,
+  "sha256": "49ffce680fd77db9c7e008cb08bcd30f6b7536cc6ba17f4ef64749706053a964",
+  "bbox_mm": [
+   2.54,
+   2.787,
+   177.822
+  ],
+  "solids": 5,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "dupont",
+   "jumper",
+   "wire"
+  ]
+ },
+ {
+  "id": "dupont-jumper-m-m",
+  "name": "Dupont jumper wire M-M",
+  "format": "STEP",
+  "file": "electronics/dupont-jumper-m-m.step",
+  "units": "mm",
+  "size_bytes": 146313,
+  "sha256": "04fec2bacaf22147c6cbc03514648554c7c2f30898b2427ebaa3811066c71b0a",
+  "bbox_mm": [
+   2.54,
+   2.787,
+   183.645
+  ],
+  "solids": 5,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "dupont",
+   "jumper",
+   "wire"
+  ]
+ },
+ {
+  "id": "gearmotor-42hp48-4stage",
+  "name": "42HP48 4-stage reduction stepper",
+  "format": "STEP",
+  "file": "motors/gearmotor-42hp48-4stage.step",
+  "units": "mm",
+  "size_bytes": 705162,
+  "sha256": "a243c687becc5cd0b64ec0b6db4f0c8f2e63aaa8f10cd984264b1cdb44342594",
+  "bbox_mm": [
+   47.0,
+   120.0,
+   42.0
+  ],
+  "solids": 14,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "42mm",
+   "gearbox",
+   "motor",
+   "stepper"
+  ]
+ },
+ {
+  "id": "hw-532-module",
+  "name": "HW-532 module",
+  "format": "STEP",
+  "file": "electronics/hw-532-module.stp",
+  "units": "mm",
+  "size_bytes": 658862,
+  "sha256": "134ab8343f9e08f81eafa495b4dab082b12581cb704c908dfaf649ba7a2b54d8",
+  "bbox_mm": [
+   33.0,
+   16.0,
+   5.008
+  ],
+  "solids": 17,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "module"
+  ]
+ },
+ {
+  "id": "kf128-2p54-10p",
+  "name": "KF128 2.54mm screw terminal 10P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-10p.step",
+  "units": "mm",
+  "size_bytes": 494458,
+  "sha256": "35de9d1e78baba14eb55092a35e363bdac94649086cd93081b387f2401b49763",
+  "bbox_mm": [
+   25.8,
+   6.3,
+   12.0
+  ],
+  "solids": 31,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-12p",
+  "name": "KF128 2.54mm screw terminal 12P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-12p.step",
+  "units": "mm",
+  "size_bytes": 581597,
+  "sha256": "18d697a4c0ec1fcb0207770124f6b5729de677d09c765428efe807827a16d083",
+  "bbox_mm": [
+   30.88,
+   6.3,
+   12.0
+  ],
+  "solids": 37,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-14p",
+  "name": "KF128 2.54mm screw terminal 14P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-14p.step",
+  "units": "mm",
+  "size_bytes": 669074,
+  "sha256": "7bd4cfc27ccb23cf004250bb06220e1c3eb1f223655b507a66e6f44ca6e00b4c",
+  "bbox_mm": [
+   35.96,
+   6.3,
+   12.0
+  ],
+  "solids": 43,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-16p",
+  "name": "KF128 2.54mm screw terminal 16P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-16p.step",
+  "units": "mm",
+  "size_bytes": 756164,
+  "sha256": "96fd88660afd0fc8f7faa8ef09747c266c73789ccae3cdd9b58a0551eb9c46a5",
+  "bbox_mm": [
+   41.04,
+   6.3,
+   12.0
+  ],
+  "solids": 49,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-2p",
+  "name": "KF128 2.54mm screw terminal 2P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-2p.step",
+  "units": "mm",
+  "size_bytes": 159473,
+  "sha256": "3c5cac47daa931d92a76c8af70cadc6692fe1f8b7ff3025ca6142f68af916881",
+  "bbox_mm": [
+   5.48,
+   6.3,
+   12.0
+  ],
+  "solids": 7,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-3p",
+  "name": "KF128 2.54mm screw terminal 3P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-3p.step",
+  "units": "mm",
+  "size_bytes": 200830,
+  "sha256": "aee4e0553a5c5d060ed966159e6b541fc8625870e2bcfdd46e19f64739b8207a",
+  "bbox_mm": [
+   8.02,
+   6.3,
+   12.0
+  ],
+  "solids": 10,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-4p",
+  "name": "KF128 2.54mm screw terminal 4P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-4p.step",
+  "units": "mm",
+  "size_bytes": 242175,
+  "sha256": "138c8b44192a17c1fccb010f53605c8f897867c65bd35a04c0698b2ddb06c2e1",
+  "bbox_mm": [
+   10.56,
+   6.3,
+   12.0
+  ],
+  "solids": 13,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-5p",
+  "name": "KF128 2.54mm screw terminal 5P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-5p.step",
+  "units": "mm",
+  "size_bytes": 283658,
+  "sha256": "8fe2989c9b2a6a8637227397e87ffa972029b90d5ed98ade4d1f8affd4b98c9c",
+  "bbox_mm": [
+   13.1,
+   6.3,
+   12.0
+  ],
+  "solids": 16,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-6p",
+  "name": "KF128 2.54mm screw terminal 6P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-6p.step",
+  "units": "mm",
+  "size_bytes": 325072,
+  "sha256": "2a8519bf706a568b6f530f46817ccc5fab66d2794708ae054730c89e3b2247d6",
+  "bbox_mm": [
+   15.64,
+   6.3,
+   12.0
+  ],
+  "solids": 19,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-7p",
+  "name": "KF128 2.54mm screw terminal 7P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-7p.step",
+  "units": "mm",
+  "size_bytes": 366438,
+  "sha256": "71611a39bc382e28fcf3c65dd61099140edc8150d915d0f481b1383d9191fe2b",
+  "bbox_mm": [
+   18.18,
+   6.3,
+   12.0
+  ],
+  "solids": 22,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-8p",
+  "name": "KF128 2.54mm screw terminal 8P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-8p.step",
+  "units": "mm",
+  "size_bytes": 407937,
+  "sha256": "ffb037a90b17ac5c0a13aea086cac3cc68ab72618e8b7a6a1eef459eb5ed755a",
+  "bbox_mm": [
+   20.72,
+   6.3,
+   12.0
+  ],
+  "solids": 25,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf128-2p54-9p",
+  "name": "KF128 2.54mm screw terminal 9P",
+  "format": "STEP",
+  "file": "electronics/kf128-2p54-9p.step",
+  "units": "mm",
+  "size_bytes": 450754,
+  "sha256": "4edb8068cba6970dfa73bd9240dcfdffd310aea209e0dad3e958ed2cde27162a",
+  "bbox_mm": [
+   23.26,
+   6.3,
+   12.0
+  ],
+  "solids": 28,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "kf128",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf301-3p-blue",
+  "name": "KF301 5.0mm screw terminal 3P (blue)",
+  "format": "STEP",
+  "file": "electronics/kf301-3p-blue.step",
+  "units": "mm",
+  "size_bytes": 547739,
+  "sha256": "07bf076af923482108c27c3453145365b30137c535ae20ee0290e024354b48ce",
+  "bbox_mm": [
+   15.35,
+   7.6,
+   14.162
+  ],
+  "solids": 10,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "kf301",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf301-3p-red",
+  "name": "KF301 5.0mm screw terminal 3P (red)",
+  "format": "STEP",
+  "file": "electronics/kf301-3p-red.step",
+  "units": "mm",
+  "size_bytes": 547709,
+  "sha256": "28c9b9e990f76667387fdcff3339e95047e2d6d7d2e11fc76420ca22066f6735",
+  "bbox_mm": [
+   15.35,
+   7.6,
+   14.162
+  ],
+  "solids": 10,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "kf301",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "kf301-5-3p",
+  "name": "KF301-5 screw terminal 3P",
+  "format": "STEP",
+  "file": "electronics/kf301-5-3p.step",
+  "units": "mm",
+  "size_bytes": 559587,
+  "sha256": "cf37d996ee0d3ae321bf1824f26999f9e92195d1c9d1bf9d15a1a3b66efb8a13",
+  "bbox_mm": [
+   15.35,
+   7.6,
+   14.162
+  ],
+  "solids": 10,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "kf301",
+   "terminal-block"
+  ]
+ },
+ {
+  "id": "motor-57hsc45",
+  "name": "57HSC45 57mm stepper motor",
+  "format": "STEP",
+  "file": "motors/motor-57hsc45.step",
+  "units": "mm",
+  "size_bytes": 7361345,
+  "sha256": "b1cf76df0ea52ce7bb3c6cd4464d872094769b769ed02d4127ae75da676eaa70",
+  "bbox_mm": [
+   57.025,
+   87.0,
+   62.813
+  ],
+  "solids": 19,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "57mm",
+   "motor",
+   "nema23",
+   "stepper"
+  ]
+ },
+ {
+  "id": "motor-57hsc56",
+  "name": "57HSC56 57mm stepper motor",
+  "format": "STEP",
+  "file": "motors/motor-57hsc56.step",
+  "units": "mm",
+  "size_bytes": 7361429,
+  "sha256": "eb39dc03d8197ae02916bf5afc06f66742827ce89375a46c6049a4a0eb22d9b4",
+  "bbox_mm": [
+   57.025,
+   98.0,
+   62.813
+  ],
+  "solids": 19,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "57mm",
+   "motor",
+   "nema23",
+   "stepper"
+  ]
+ },
+ {
+  "id": "motor-57hsc76",
+  "name": "57HSC76 57mm stepper motor",
+  "format": "STEP",
+  "file": "motors/motor-57hsc76.step",
+  "units": "mm",
+  "size_bytes": 7466754,
+  "sha256": "e9c460c1c6073c3b317e5bfe0c299417a26f7a4878448894e74ab285f94442f6",
+  "bbox_mm": [
+   57.025,
+   118.0,
+   62.813
+  ],
+  "solids": 19,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "57mm",
+   "motor",
+   "nema23",
+   "stepper"
+  ]
+ },
+ {
+  "id": "motor-nema17-17hd40",
+  "name": "NEMA 17 17HD40 stepper",
+  "format": "STEP",
+  "file": "motors/motor-nema17-17hd40.step",
+  "units": "mm",
+  "size_bytes": 2533950,
+  "sha256": "7938e32949c2b885ba50dd7516da31e8f093aa3efe1ab20b6c37905004e5ed8d",
+  "bbox_mm": [
+   42.3,
+   63.673,
+   48.8
+  ],
+  "solids": 15,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "motor",
+   "nema17",
+   "stepper"
+  ]
+ },
+ {
+  "id": "motor-nema17-closed-loop-v5",
+  "name": "NEMA 17 closed-loop stepper v5",
+  "format": "STEP",
+  "file": "motors/motor-nema17-closed-loop-v5.step",
+  "units": "mm",
+  "size_bytes": 224542,
+  "sha256": "efcfdccc1431ccf79108cca128e6e61235b95ba8d387c9d46fd6e5dc6f290f5b",
+  "bbox_mm": [
+   62.55,
+   44.6,
+   71.15
+  ],
+  "solids": 20,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "closed-loop",
+   "motor",
+   "nema17",
+   "stepper"
+  ]
+ },
+ {
+  "id": "motors-assortment",
+  "name": "Motors assortment",
+  "format": "STEP",
+  "file": "motors/motors-assortment.step",
+  "units": "mm",
+  "size_bytes": 7978795,
+  "sha256": "ca5836a9e92e5089ee8653a2a498da465db0cd91ac92885ae81b98da086d317d",
+  "bbox_mm": [
+   173.675,
+   61.813,
+   121.097
+  ],
+  "solids": 26,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "assembly",
+   "motor"
+  ]
+ },
+ {
+  "id": "nikon-p900-body",
+  "name": "Nikon Coolpix P900 body (reference mesh)",
+  "format": "STL",
+  "file": "camera/nikon-p900-body.stl",
+  "units": "mm",
+  "size_bytes": 9658884,
+  "sha256": "0217e8f42cdab93076a8a6e391d2bb8638117dce95df85867d4d348c71137f83",
+  "bbox_mm": [
+   143.127,
+   105.0,
+   145.02
+  ],
+  "solids": 0,
+  "source": "project reverse-engineering reference (nikon-p900-re)",
+  "license": "project-internal / unverified",
+  "tags": [
+   "camera",
+   "mesh",
+   "nikon",
+   "p900"
+  ]
+ },
+ {
+  "id": "pantilt-127-x-146-05-x-12-7mm-printable-bearing-cage-part-3",
+  "name": "127 x 146.05 x 12.7mm Printable Bearing Cage Part 3",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-127-x-146-05-x-12-7mm-printable-bearing-cage-part-3.stp",
+  "units": "mm",
+  "size_bytes": 696153,
+  "sha256": "5208b1c7115beef2b17c963988f4cc4da27cfee7346a1b93222bfc9a491db408",
+  "bbox_mm": [
+   138.076,
+   138.076,
+   9.902
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-127-x-146-05-x-12-7mm-printable-bearing-part-1",
+  "name": "127 x 146.05 x 12.7mm Printable Bearing Part 1",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-127-x-146-05-x-12-7mm-printable-bearing-part-1.stp",
+  "units": "mm",
+  "size_bytes": 23710,
+  "sha256": "2bb95734d7a0890a0cc2e85c9b4851d39bcc8f9aa683e3e4e1257de663587fc9",
+  "bbox_mm": [
+   146.05,
+   146.05,
+   12.7
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-127-x-146-05-x-12-7mm-printable-bearing-part-2",
+  "name": "127 x 146.05 x 12.7mm Printable Bearing Part 2",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-127-x-146-05-x-12-7mm-printable-bearing-part-2.stp",
+  "units": "mm",
+  "size_bytes": 16069,
+  "sha256": "488d7d851fc22cc9df45ff63ec767cd3ca30c9ecd06d32c52c66d54c9ee0a87d",
+  "bbox_mm": [
+   135.525,
+   135.525,
+   12.7
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-144-tooth-herringbone-gear-base-mount",
+  "name": "144 Tooth Herringbone Gear Base Mount",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-144-tooth-herringbone-gear-base-mount.stp",
+  "units": "mm",
+  "size_bytes": 3717369,
+  "sha256": "6c8d0f010755f7e65ecf423fd2e957d0f5b6f2823897394ccaee1cf86c85312c",
+  "bbox_mm": [
+   152.133,
+   152.133,
+   24.5
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-17-tooth-herringbone-gear",
+  "name": "17 Tooth Herringbone Gear",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-17-tooth-herringbone-gear.stp",
+  "units": "mm",
+  "size_bytes": 441745,
+  "sha256": "1a8fe07fa55ec090a4d0e4ee78ec399213f76b24de9354a2fadd68cb22e75f4d",
+  "bbox_mm": [
+   19.459,
+   19.459,
+   18.0
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-21-tooth-herringbone-gear",
+  "name": "21 Tooth Herringbone Gear",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-21-tooth-herringbone-gear.stp",
+  "units": "mm",
+  "size_bytes": 529525,
+  "sha256": "ff1da6ee91d4a3c5ac83d53d2ca69ca692d277e84649721b6248ca8d513dde9d",
+  "bbox_mm": [
+   19.681,
+   19.681,
+   19.0
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-64-tooth-herringbone-gear",
+  "name": "64 Tooth Herringbone Gear",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-64-tooth-herringbone-gear.stp",
+  "units": "mm",
+  "size_bytes": 1576698,
+  "sha256": "dd5d4244305146d8d8a6644318dbddbc434065a7f5f57666b1e1b54337d638b8",
+  "bbox_mm": [
+   57.313,
+   57.313,
+   12.0
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-allcomponents",
+  "name": "PanTiltMount_4316563_AllComponents",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-allcomponents.step",
+  "units": "mm",
+  "size_bytes": 7787689,
+  "sha256": "83cd05336b940550c1c20239b7bbbf5d568636dcf715e515ad776fa5b7233a1c",
+  "bbox_mm": [
+   239.372,
+   188.0,
+   70.5
+  ],
+  "solids": 17,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-base-mount-bearing-clip-ring",
+  "name": "Base Mount Bearing Clip Ring",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-base-mount-bearing-clip-ring.stp",
+  "units": "mm",
+  "size_bytes": 85393,
+  "sha256": "b99994c0578b2857b4eab5b6c59d230ff13fc31a86b7b4cb742d18431f02e595",
+  "bbox_mm": [
+   152.0,
+   152.0,
+   2.0
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-camera-mounting-bolt-spacer",
+  "name": "Camera Mounting Bolt Spacer",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-camera-mounting-bolt-spacer.stp",
+  "units": "mm",
+  "size_bytes": 10932,
+  "sha256": "8b115aad2d848b5a8c363c7f00c4437bd7ce0f8de9d93c2281e44940ae359bb2",
+  "bbox_mm": [
+   20.0,
+   20.0,
+   4.0
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-gear-side-bearing-mount",
+  "name": "Gear Side Bearing Mount",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-gear-side-bearing-mount.stp",
+  "units": "mm",
+  "size_bytes": 17124,
+  "sha256": "c8edeb35e27894f6eb5ce2e35d4f169a6c4b44b4d006f3c759177d22fc90de05",
+  "bbox_mm": [
+   8.0,
+   8.0,
+   12.0
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-gear-side-support",
+  "name": "Gear Side Support",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-gear-side-support.stp",
+  "units": "mm",
+  "size_bytes": 65946,
+  "sha256": "92a7d0b52501bfc2b79526c04c3adf730a1a43a8d2a41e2fc210c51fe5f8c2dd",
+  "bbox_mm": [
+   58.0,
+   112.0,
+   28.0
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-hall-effect-stepper-mount",
+  "name": "Hall Effect Stepper Mount",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-hall-effect-stepper-mount.stp",
+  "units": "mm",
+  "size_bytes": 57148,
+  "sha256": "d9d367b29ef3ec2d2016aa6b3d39e13180c9b3b68eb96e7daf74834c7354dbce",
+  "bbox_mm": [
+   42.0,
+   50.0,
+   4.0
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-idle-side-bearing-mount",
+  "name": "Idle Side Bearing Mount",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-idle-side-bearing-mount.stp",
+  "units": "mm",
+  "size_bytes": 17154,
+  "sha256": "fd737ae334468e14475bfc9dca6ee0e89cb70b1c0c070f75b708e9ed437f1112",
+  "bbox_mm": [
+   8.0,
+   8.0,
+   11.5
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-idle-side-support",
+  "name": "Idle Side Support",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-idle-side-support.stp",
+  "units": "mm",
+  "size_bytes": 40715,
+  "sha256": "ff4c693a9270efafee561d6c7fa7f1034abf89c5b61d15ca3839e9b9c783d62a",
+  "bbox_mm": [
+   58.0,
+   112.0,
+   28.0
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-pan-mount",
+  "name": "Pan Mount",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-pan-mount.stp",
+  "units": "mm",
+  "size_bytes": 232378,
+  "sha256": "d8380a3394e9a3618ce42431723fa3d20e5fa97f0af10634e2aa75e7863e3c91",
+  "bbox_mm": [
+   196.743,
+   182.0,
+   18.8
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-pan-mount-bearing-clamp",
+  "name": "Pan Mount Bearing Clamp",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-pan-mount-bearing-clamp.stp",
+  "units": "mm",
+  "size_bytes": 448650,
+  "sha256": "ea4b92a43806e30cc60641460782cd0ef1781f90a42b6b972de7fcd4a76f3558",
+  "bbox_mm": [
+   132.0,
+   132.0,
+   6.0
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pantilt-tilt-u-mount",
+  "name": "Tilt U-Mount",
+  "format": "STEP",
+  "file": "pan-tilt/pantilt-tilt-u-mount.stp",
+  "units": "mm",
+  "size_bytes": 135061,
+  "sha256": "9840dd42ee48359de77769efd524a72547cbfc46b9062c3cf30fa40a9c8cae8e",
+  "bbox_mm": [
+   141.0,
+   72.0,
+   70.5
+  ],
+  "solids": 1,
+  "source": "Thingiverse thing 4316563 'Pan Tilt Mount' (inferred from file name PanTiltMount_4316563)",
+  "license": "unverified (likely CC-BY-NC-SA; verify before any redistribution)",
+  "tags": [
+   "p900",
+   "pan-tilt",
+   "printable"
+  ]
+ },
+ {
+  "id": "pinheader-1x1-ra",
+  "name": "Pin header 1x1 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x1-ra.step",
+  "units": "mm",
+  "size_bytes": 40377,
+  "sha256": "82e979c1885f0bd5b00e1ada1842f129b40fb194c73a42042d9ca8eaf851fc1d",
+  "bbox_mm": [
+   12.8,
+   2.54,
+   2.5
+  ],
+  "solids": 2,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x10-ra",
+  "name": "Pin header 1x10 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x10-ra.step",
+  "units": "mm",
+  "size_bytes": 383425,
+  "sha256": "072bd9e7aaf73c669efc0d389a4e31dbc1aa80c686c4450b5ffa88121878b629",
+  "bbox_mm": [
+   12.8,
+   25.4,
+   2.5
+  ],
+  "solids": 20,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x11-ra",
+  "name": "Pin header 1x11 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x11-ra.step",
+  "units": "mm",
+  "size_bytes": 421576,
+  "sha256": "e780551cc0a9f96ace82b1f02a130a002781fcf87397a02eeefa165fcdad339b",
+  "bbox_mm": [
+   12.8,
+   27.94,
+   2.5
+  ],
+  "solids": 22,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x12-ra",
+  "name": "Pin header 1x12 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x12-ra.step",
+  "units": "mm",
+  "size_bytes": 461290,
+  "sha256": "e2a645be32e9e1377df853096357886844c9d7b918d5612337b4e0156690b366",
+  "bbox_mm": [
+   12.8,
+   30.48,
+   2.5
+  ],
+  "solids": 24,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x13-ra",
+  "name": "Pin header 1x13 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x13-ra.step",
+  "units": "mm",
+  "size_bytes": 501231,
+  "sha256": "ae9c7ccf38d35dd29df540874ce811322b0a91e783603603eb4d58a8c2f9549f",
+  "bbox_mm": [
+   12.8,
+   33.02,
+   2.5
+  ],
+  "solids": 26,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x14-ra",
+  "name": "Pin header 1x14 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x14-ra.step",
+  "units": "mm",
+  "size_bytes": 541170,
+  "sha256": "22841bad34b43db02320c1efe4ecb2db31e42b9d3c4f5a70859c0348ae498a23",
+  "bbox_mm": [
+   12.8,
+   35.56,
+   2.5
+  ],
+  "solids": 28,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x15-ra",
+  "name": "Pin header 1x15 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x15-ra.step",
+  "units": "mm",
+  "size_bytes": 581136,
+  "sha256": "7476c0aba7e12c8a6504af97624628f0b5ae61fa6d377f9a15336c85222744d3",
+  "bbox_mm": [
+   12.8,
+   38.1,
+   2.5
+  ],
+  "solids": 30,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x2-ra",
+  "name": "Pin header 1x2 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x2-ra.step",
+  "units": "mm",
+  "size_bytes": 78149,
+  "sha256": "1de43adf29aa6a35d94b68de9a6cb402123010d736564e2fee64a5ee65e75d03",
+  "bbox_mm": [
+   12.8,
+   5.08,
+   2.5
+  ],
+  "solids": 4,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x3-ra",
+  "name": "Pin header 1x3 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x3-ra.step",
+  "units": "mm",
+  "size_bytes": 116013,
+  "sha256": "62acb9f3fff445e691d1e068860e78704879d67f8713d31f0c5b0b5b91f6ad1f",
+  "bbox_mm": [
+   12.8,
+   7.62,
+   2.5
+  ],
+  "solids": 6,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x4-ra",
+  "name": "Pin header 1x4 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x4-ra.step",
+  "units": "mm",
+  "size_bytes": 154266,
+  "sha256": "a283012aa4ab6738634a76870683b0eac62e0c709e120b6213933dc80182dc60",
+  "bbox_mm": [
+   12.8,
+   10.16,
+   2.5
+  ],
+  "solids": 8,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x5-ra",
+  "name": "Pin header 1x5 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x5-ra.step",
+  "units": "mm",
+  "size_bytes": 192626,
+  "sha256": "e8a18e7f3beb4b3e729bbbdd8019e2ae6a944ccad7118e276b8fd2397567d1b7",
+  "bbox_mm": [
+   12.8,
+   12.7,
+   2.5
+  ],
+  "solids": 10,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x6-ra",
+  "name": "Pin header 1x6 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x6-ra.step",
+  "units": "mm",
+  "size_bytes": 230775,
+  "sha256": "c3848bf8a0faff2e8d08a69262ce3635141bc100a8b61409ef0d58d243412f2d",
+  "bbox_mm": [
+   12.8,
+   15.24,
+   2.5
+  ],
+  "solids": 12,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x7-ra",
+  "name": "Pin header 1x7 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x7-ra.step",
+  "units": "mm",
+  "size_bytes": 268957,
+  "sha256": "16c4623f573ceaf0369e7309c7ef0e29fd5797d26ba16bd9ced8eb1c8817e112",
+  "bbox_mm": [
+   12.8,
+   17.78,
+   2.5
+  ],
+  "solids": 14,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x8-ra",
+  "name": "Pin header 1x8 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x8-ra.step",
+  "units": "mm",
+  "size_bytes": 307104,
+  "sha256": "780c27785612483e473c46ceda8923609c6f8bd65fcc9dff811e9e2fb773766f",
+  "bbox_mm": [
+   12.8,
+   20.32,
+   2.5
+  ],
+  "solids": 16,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "pinheader-1x9-ra",
+  "name": "Pin header 1x9 male right-angle 2.54mm",
+  "format": "STEP",
+  "file": "electronics/pinheader-1x9-ra.step",
+  "units": "mm",
+  "size_bytes": 345240,
+  "sha256": "9f2bf2e7ae8ad175346cc5501e2e4c457759b4270824024dc6596b44f1b90efb",
+  "bbox_mm": [
+   12.8,
+   22.86,
+   2.5
+  ],
+  "solids": 18,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "2.54mm",
+   "pin-header"
+  ]
+ },
+ {
+  "id": "rpi-camera-module-3",
+  "name": "Camera Module 3 (v8)",
+  "format": "STEP",
+  "file": "camera/rpi-camera-module-3.step",
+  "units": "mm",
+  "size_bytes": 1775820,
+  "sha256": "39fbaa9714b53fd2df3bc114f8156db4e83bd53c5a6e6540093ae67035ac1fac",
+  "bbox_mm": [
+   25.0,
+   28.062,
+   11.346
+  ],
+  "solids": 32,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "camera",
+   "raspberry-pi"
+  ]
+ },
+ {
+  "id": "rpi4-model-b",
+  "name": "Raspberry Pi 4 Model B",
+  "format": "STEP",
+  "file": "electronics/rpi4-model-b.step",
+  "units": "mm",
+  "size_bytes": 32741411,
+  "sha256": "8cd504be2cb1f6930c4f55ac9c9e871bc8662ad44fb9cbf54cc6067e261772d1",
+  "bbox_mm": [
+   88.99,
+   19.9,
+   58.4
+  ],
+  "solids": 109,
+  "source": "Raspberry Pi Ltd mechanical STEP (assumed official)",
+  "license": "vendor-supplied; check raspberrypi.com terms",
+  "tags": [
+   "board",
+   "raspberry-pi",
+   "sbc"
+  ]
+ },
+ {
+  "id": "xl4005-buck-module",
+  "name": "XL4005 buck converter module",
+  "format": "STEP",
+  "file": "electronics/xl4005-buck-module.step",
+  "units": "mm",
+  "size_bytes": 6249484,
+  "sha256": "4d0f8c560c6aaf49b4eb0e33490d38d2f4fb36fc08b94952b8368780779c4200",
+  "bbox_mm": [
+   44.0,
+   21.642,
+   13.11
+  ],
+  "solids": 29,
+  "source": "third-party download (origin not recorded)",
+  "license": "unverified (origin not recorded; treat as third-party, no redistribution)",
+  "tags": [
+   "dc-dc",
+   "module",
+   "power"
+  ]
+ }
+]
