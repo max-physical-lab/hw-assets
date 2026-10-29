@@ -29,7 +29,7 @@ from hwparts import resolve
 resolve("library:motor-nema17-17hd40")            # Path (LFS file fetched on demand into ~/.cache/hw-assets)
 resolve("part:bearing?designation=608&_fmt=stl")  # generated + cached by (part, params, version)
 ```
-Local dev: `export HW_ASSETS_DIR=~/project/hw-assets` (or a `path` dependency; the checkout is auto-detected).
+Local dev: `export HW_ASSETS_DIR=~/project/max-physical-lab/hw-assets` (or a `path` dependency; the checkout is auto-detected).
 
 ## Adding things
 - Model from Downloads etc: `hwparts add` (copies into `library/<category>/`, dedupes by sha256, measures bbox). Always give `--source` and `--license`; unknown => say "unverified". Commit + push (LFS patterns in `.gitattributes`).
