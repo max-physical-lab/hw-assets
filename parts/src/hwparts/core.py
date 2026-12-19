@@ -112,7 +112,14 @@ def make(name: str, **params: Any) -> Result:
 
 
 def cache_key(name: str, params: dict[str, Any]) -> str:
-    blob = json.dumps([name, params, version("hwparts")], sort_keys=True, default=str)
+    bound = inspect.signature(PARTS[name]).bind(**params)
+    bound.apply_defaults()
+    # CLI lengths are floats even when a default was written as an integer.
+    for key, hint in get_type_hints(PARTS[name]).items():
+        if hint is float and key in bound.arguments:
+            bound.arguments[key] = float(bound.arguments[key])
+    blob = json.dumps([name, bound.arguments, version("hwparts"), version("build123d")],
+                      sort_keys=True, default=str)
     return f"{name}-{hashlib.sha1(blob.encode()).hexdigest()[:10]}"
 
 

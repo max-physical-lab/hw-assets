@@ -37,8 +37,10 @@ def resolve(ref: str, fmt: str | None = None) -> Path:
             export_stl(import_step(str(src)), str(out))
         return out
     fmt = fmt or "step"
-    from . import bearing, fastener, gear, standoff  # noqa: F401 - register parts
+    from . import fastener
     params = core.coerce(name, q)
+    if name == "screw" and "head" in params:
+        params["head"] = fastener.HEAD_ALIASES.get(params["head"], params["head"])
     key = core.cache_key(name, params)
     out = CACHE / "parts" / key / f"{name}.{fmt}"
     if not out.exists():

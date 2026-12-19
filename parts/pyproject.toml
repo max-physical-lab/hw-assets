@@ -1,6 +1,6 @@
 [project]
 name = "hwparts"
-version = "0.1.0"
+version = "0.2.0"
 description = "Parametric parts (STEP/STL/JSON) and reference-model library for max-physical-lab hardware"
 authors = [
     { name = "Max0228", email = "max970228@gmail.com" }

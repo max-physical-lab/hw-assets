@@ -9,6 +9,13 @@ from pathlib import Path
 
 from . import PARTS, core, library, refs as res
 from .paths import root
+from .selection import ELECTRONICS, FASTENERS, matches, options
+
+
+def cmd_options(a):
+    data = options(a.part, a.size)
+    out(a, data, json.dumps(data, indent=2, ensure_ascii=False))
+    return 0
 
 
 def out(args, data, text: str) -> None:
@@ -30,7 +37,7 @@ def cmd_find(a) -> int:
     lib = [{"ref": f"library:{e['id']}", "name": e["name"], "format": e["format"], "bbox_mm": e["bbox_mm"],
             "tags": e["tags"], **{k: e[k] for k in ("aliases", "manufacturer", "model", "revision", "description", "fidelity", "limitations") if k in e}} for e in library.find(q)]
     parts = [{"ref": f"part:{n}", "doc": (f.__doc__ or "").strip().splitlines()[0]}
-             for n, f in PARTS.items() if all(w in (n + " " + (f.__doc__ or "")).lower() for w in q.split())]
+             for n, f in PARTS.items() if matches(n, f, q)]
     data = {"library": lib, "parts": parts}
     out(a, data, "\n".join([*(f"{x['ref']:40s} {x['format']:5s} {x['bbox_mm']}  {x['name']}" for x in lib),
                             *(f"{x['ref']:40s} generator  {x['doc']}" for x in parts)]) or "no match")
@@ -108,6 +115,9 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("query", nargs="*")
     s = add("info", cmd_info, "part parameter schema or library entry: info part:screw | library:<id>")
     s.add_argument("ref")
+    s = add("options", cmd_options, "list supported fastener sizes or electronic packages")
+    s.add_argument("part", choices=FASTENERS + ELECTRONICS)
+    s.add_argument("--size", help="metric size, e.g. M3")
     s = add("make", cmd_make, "generate a part: make screw -p size=M3 -p length=10 --out out/")
     s.add_argument("part", choices=sorted(PARTS))
     s.add_argument("-p", "--param", action="append", default=[], metavar="k=v")
