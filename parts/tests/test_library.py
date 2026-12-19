@@ -52,3 +52,39 @@ def test_cli_find_json():
                          text=True, check=True).stdout
     d = json.loads(out)
     assert any(p["ref"] == "part:bearing" for p in d["parts"])
+
+
+def test_optional_identity_metadata_is_searchable_and_returned(monkeypatch, capsys):
+    from argparse import Namespace
+    from hwparts.cli import cmd_find
+    entry = {"id": "board-ref", "name": "Development board", "source": "drawing",
+             "tags": ["pcb"], "format": "STEP", "bbox_mm": [66, 41, 1.6],
+             "aliases": ["STM32 G474"], "revision": "unconfirmed",
+             "fidelity": "approximate", "limitations": "board revision unknown"}
+    monkeypatch.setattr(library, "load", lambda: [entry])
+    assert library.find("stm32 g474") == [entry]
+    assert library.find("unconfirmed") == [entry]
+    assert cmd_find(Namespace(query=["g474"], json=True)) == 0
+    found = json.loads(capsys.readouterr().out)["library"][0]
+    assert found["fidelity"] == "approximate"
+    assert found["limitations"] == "board revision unknown"
+
+
+def test_add_rejects_collisions_without_modifying_files(tmp_path, monkeypatch):
+    monkeypatch.setattr(library, "root", lambda: tmp_path)
+    cat = tmp_path / "library" / "catalog.json"
+    cat.parent.mkdir()
+    src = tmp_path / "new.step"
+    src.write_text("new content")
+    existing = cat.parent / "boards" / src.name
+    existing.parent.mkdir()
+    existing.write_text("existing content")
+    cat.write_text(json.dumps([{"id": "taken", "sha256": "0" * 64}]))
+    kwargs = dict(category="boards", tags=[], source="source", license="license")
+    before = cat.read_text()
+    with pytest.raises(ValueError, match="id already used"):
+        library.add(src, id="taken", **kwargs)
+    with pytest.raises(ValueError, match="destination already exists"):
+        library.add(src, id="fresh", **kwargs)
+    assert existing.read_text() == "existing content"
+    assert cat.read_text() == before

@@ -34,11 +34,11 @@ def slug(text: str) -> str:
 
 
 def find(query: str = "", tags: list[str] | None = None) -> list[dict]:
-    """All words in `query` must appear in id/name/tags/source (case-insensitive)."""
+    """All words in `query` must appear in id/name/tags/source and optional identity fields (case-insensitive)."""
     words = query.lower().split()
     out = []
     for e in load():
-        hay = " ".join([e["id"], e["name"], e["source"], *e["tags"]]).lower()
+        hay = " ".join([e["id"], e["name"], e["source"], *e["tags"], *e.get("aliases", []), e.get("description", ""), e.get("manufacturer", ""), e.get("model", ""), e.get("revision", "")]).lower()
         if all(w in hay for w in words) and all(t in e["tags"] for t in tags or []):
             out.append(e)
     return out
@@ -76,16 +76,20 @@ def add(src: Path, *, id: str | None = None, name: str | None = None, category: 
             raise ValueError(f"duplicate of existing entry {e['id']!r}")
     fmt = FORMATS[src.suffix.lower()]
     dest = r / "library" / category / (dest_name or src.name)
+    entry_id = id or slug(src.stem)
+    if any(e["id"] == entry_id for e in cat):
+        raise ValueError(f"id already used: {entry_id!r}")
+    if dest.exists():
+        raise ValueError(f"destination already exists: {dest}")
+    measured = measure(src)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src, dest)
     entry = {
-        "id": id or slug(src.stem), "name": name or src.stem, "format": fmt,
+        "id": entry_id, "name": name or src.stem, "format": fmt,
         "file": str(dest.relative_to(r / "library")), "units": "mm",
-        "size_bytes": dest.stat().st_size, "sha256": digest, **measure(dest),
+        "size_bytes": dest.stat().st_size, "sha256": digest, **measured,
         "source": source, "license": license, "tags": sorted(set(tags)),
     }
-    if any(e["id"] == entry["id"] for e in cat):
-        raise ValueError(f"id already used: {entry['id']!r}")
     cat.append(entry)
     cat.sort(key=lambda e: e["id"])
     catalog_path().write_text(json.dumps(cat, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

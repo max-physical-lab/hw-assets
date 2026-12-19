@@ -502,6 +502,72 @@
   ]
  },
  {
+  "id": "kicad-lqfp-100-14x14-p05",
+  "name": "KiCad LQFP-100 14x14 mm pitch 0.5 mm",
+  "format": "STEP",
+  "file": "electronics/kicad-lqfp-100-14x14-p05.step",
+  "units": "mm",
+  "size_bytes": 2821361,
+  "sha256": "2c22f2bd68addadb40357b0f5540d4229375189f627feca407784ab6b2819c63",
+  "bbox_mm": [
+   16.0,
+   16.0,
+   1.5
+  ],
+  "solids": 1,
+  "source": "https://github.com/KiCad/kicad-packages3D/blob/b8b3cfdfad88ba66f21002b3de51dc6f7d55ba5a/Package_QFP.3dshapes/LQFP-100_14x14mm_P0.5mm.step",
+  "license": "CC-BY-SA-4.0 with KiCad exception: https://github.com/KiCad/kicad-packages3D/blob/b8b3cfdfad88ba66f21002b3de51dc6f7d55ba5a/LICENSE.md",
+  "tags": [
+   "100",
+   "ic",
+   "kicad",
+   "lqfp",
+   "package"
+  ],
+  "aliases": [
+   "LQFP 100 14x14 0.5",
+   "LQFP100 封裝",
+   "100 pin IC package"
+  ],
+  "manufacturer": "KiCad",
+  "model": "LQFP-100_14x14mm_P0.5mm",
+  "fidelity": "standard package reference",
+  "limitations": "Generic 14x14 mm body. Confirm device datasheet package before use. Not the 12.6 mm estimated chip in the G474 board model."
+ },
+ {
+  "id": "limyee-q10-enclosure-approx",
+  "name": "LIMYEE Q10 enclosure approximation",
+  "format": "STEP",
+  "file": "electronics/limyee-q10-enclosure-approx.step",
+  "units": "mm",
+  "size_bytes": 2520330,
+  "sha256": "98146acfc45ed437d67dcfa2a255aa97b679b68311cac28923cd267ea77154f1",
+  "bbox_mm": [
+   127.5,
+   127.5,
+   44.6
+  ],
+  "solids": 3,
+  "source": "User supplied external views; modeled in https://github.com/max-physical-lab/limyee-q10 ; images not labeled Q10, identity unverified; interfaces, wall and internal structure estimated.",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "approximate",
+   "enclosure",
+   "limyee",
+   "mini-pc",
+   "q10"
+  ],
+  "aliases": [
+   "凌壹 Q10 主機",
+   "凌壹 Q10 外殼",
+   "LIMYEE Q10 mini pc"
+  ],
+  "manufacturer": "LIMYEE",
+  "model": "Q10 user identified, reference image variant unconfirmed",
+  "fidelity": "approximate",
+  "limitations": "Images are not labeled Q10. Port positions, wall thickness, cover construction and vents inferred from pictures."
+ },
+ {
   "id": "motor-57hsc45",
   "name": "57HSC45 57mm stepper motor",
   "format": "STEP",
@@ -1412,6 +1478,69 @@
    "raspberry-pi",
    "sbc"
   ]
+ },
+ {
+  "id": "stm32g474-board-66x41-approx",
+  "name": "STM32 G474 66x41 board assembly (identity unverified)",
+  "format": "STEP",
+  "file": "electronics/stm32g474-board-66x41-approx.step",
+  "units": "mm",
+  "size_bytes": 5586319,
+  "sha256": "c4d28ecc74f9445ed13c351a3184d9daf2649dd655e77ac0689e51c9e3282689",
+  "bbox_mm": [
+   66.2,
+   41.0,
+   9.6
+  ],
+  "solids": 308,
+  "source": "User supplied dimension drawing; modeled in https://github.com/max-physical-lab/pcb-66x41 ; board identified as STM32 G474 by user, exact variant unverified; component heights and hole diameters estimated.",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "approximate",
+   "development-board",
+   "g474",
+   "pcb",
+   "stm32"
+  ],
+  "aliases": [
+   "STM32 G474 開發板",
+   "STM32G474 核心板",
+   "STM32 G474 development board 66x41"
+  ],
+  "model": "STM32G474 user identified, board variant unknown",
+  "fidelity": "approximate",
+  "limitations": "Exact board variant unconfirmed. Hole diameters, thickness, component heights and some positions are estimated from a dimensioned top view."
+ },
+ {
+  "id": "stm32g474-board-66x41-bare-approx",
+  "name": "STM32 G474 66x41 bare PCB (identity unverified)",
+  "format": "STEP",
+  "file": "electronics/stm32g474-board-66x41-bare-approx.step",
+  "units": "mm",
+  "size_bytes": 397607,
+  "sha256": "ab4caf9194e5d9e7a0acc2a1fef494496d6f036e988484cfa5f6d9c5fe8d71b7",
+  "bbox_mm": [
+   66.0,
+   41.0,
+   1.6
+  ],
+  "solids": 1,
+  "source": "User supplied dimension drawing; modeled in https://github.com/max-physical-lab/pcb-66x41 ; board identified as STM32 G474 by user, exact variant unverified; board thickness and hole diameters estimated.",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "approximate",
+   "bare",
+   "g474",
+   "pcb",
+   "stm32"
+  ],
+  "aliases": [
+   "STM32 G474 裸板",
+   "STM32G474 核心板 裸板"
+  ],
+  "model": "STM32G474 user identified, board variant unknown",
+  "fidelity": "approximate",
+  "limitations": "Exact board variant unconfirmed. Hole diameters, thickness and some positions are estimated from a dimensioned top view."
  },
  {
   "id": "xl4005-buck-module",

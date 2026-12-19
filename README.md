@@ -1,9 +1,9 @@
 # hw-assets
 
-Single shared copy of reference models + parametric parts for all max-physical-lab hardware repos (sibling of `hw-console`). Private; LFS for binaries.
+Single shared copy of reference models + parametric parts for all max-physical-lab hardware repos (sibling of `hw-console`). Public repository; LFS for binaries. Third-party entries retain their own license and source metadata.
 
 ```
-library/   66 curated STEP/STL models + catalog.json (id, name, format, bbox_mm, sha256, source, license, tags)
+library/   70 catalogued STEP/STL models + catalog.json (id, name, format, bbox_mm, sha256, source, license, tags)
 parts/     uv package `hwparts`: screw nut washer heatset bearing standoff gear_pair -> STEP+STL+JSON spec
 parts/golden/  committed reference outputs (tests regenerate and compare)
 ```
@@ -36,4 +36,10 @@ Local dev: `export HW_ASSETS_DIR=~/project/max-physical-lab/hw-assets` (or a `pa
 - New generator: a function in `parts/src/hwparts/*.py` decorated `@part`, returning `Built(shape, expect_bbox/checks/info)`; add a test with independent expected values.
 
 ## Licences
-Many library files are third-party downloads with unrecorded or non-commercial terms (pan-tilt set is likely CC-BY-NC-SA). Repo stays private; do not publish `library/` without checking each entry's `license`.
+Many library files are third-party downloads with unrecorded or non-commercial terms (pan-tilt set is likely CC-BY-NC-SA). Repository is public. Check the terms of each entry before reuse or redistribution.
+
+## Reuse workflow and identity
+
+Search with `hwparts find <name or alias> --json`, inspect candidates with `hwparts info library:<id>`, and resolve the selected ID before creating a new model. A component family or processor name alone does not establish an exact board revision. Entries may include `aliases`, `manufacturer`, `model`, `revision`, `description`, `fidelity`, and `limitations`. Fidelity and limitations describe the represented geometry, not a fit guarantee. Source, license and units remain in every catalog entry. If no compatible entry exists, prefer an appropriately licensed vendor or community model, otherwise make a clearly identified approximation and register it for future reuse. The KiCad 3D libraries and PartCAD provide established references for reusable models and metadata.
+
+**Version limitation** (issue #2): a git-pinned installation of the `hwparts` package does not pin the catalog. Outside a checkout, the package reads a separate cached clone of the default branch. For reproducibility, provide an independently checked out `hw-assets` revision through `HW_ASSETS_DIR`, record that commit and the asset SHA-256, and retain Git LFS access. An editable checkout may also change locally, so verify its state when reproducibility matters.

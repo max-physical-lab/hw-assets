@@ -28,7 +28,7 @@ def kv(items: list[str]) -> dict[str, str]:
 def cmd_find(a) -> int:
     q = " ".join(a.query).lower()
     lib = [{"ref": f"library:{e['id']}", "name": e["name"], "format": e["format"], "bbox_mm": e["bbox_mm"],
-            "tags": e["tags"]} for e in library.find(q)]
+            "tags": e["tags"], **{k: e[k] for k in ("aliases", "manufacturer", "model", "revision", "description", "fidelity", "limitations") if k in e}} for e in library.find(q)]
     parts = [{"ref": f"part:{n}", "doc": (f.__doc__ or "").strip().splitlines()[0]}
              for n, f in PARTS.items() if all(w in (n + " " + (f.__doc__ or "")).lower() for w in q.split())]
     data = {"library": lib, "parts": parts}
