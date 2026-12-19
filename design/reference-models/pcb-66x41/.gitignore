@@ -1,0 +1,6 @@
+__pycache__/
+outputs/
+*.step
+*.stl
+*.zip
+.DS_Store
