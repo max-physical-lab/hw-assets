@@ -3,7 +3,7 @@
 Single shared copy of reference models + parametric parts for all max-physical-lab hardware repos (sibling of `hw-console`). Public repository; LFS for binaries. Third-party entries retain their own license and source metadata.
 
 ```
-library/   70 catalogued STEP/STL models + catalog.json (id, name, format, bbox_mm, sha256, source, license, tags)
+library/   72 catalogued STEP/STL models + catalog.json (id, name, format, bbox_mm, sha256, source, license, tags)
 parts/     uv package `hwparts`: screw nut washer heatset resistor capacitor ic bearing standoff gear_pair -> STEP+STL+JSON spec
 parts/golden/  committed reference outputs (tests regenerate and compare)
 ```

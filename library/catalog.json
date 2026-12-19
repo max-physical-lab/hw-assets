@@ -44,6 +44,78 @@
   ]
  },
  {
+  "id": "dc-dc-70x39-approx",
+  "name": "Adjustable DC-DC converter, 70x39 mm (closed)",
+  "format": "STEP",
+  "file": "electronics/dc-dc-70x39.step",
+  "units": "mm",
+  "size_bytes": 3470367,
+  "sha256": "06c1ebbac6d75ff17fafcd940d1f02a8854af57a331f6e3d7d1e9606ab6324df",
+  "bbox_mm": [
+   70.0,
+   39.0,
+   30.0
+  ],
+  "solids": 134,
+  "source": "Four user-supplied product images, closed dimensions 70 x 39 x 30 mm. Generated in design/reference-models/dc-dc-70x39/.",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "approximate",
+   "converter",
+   "dc-dc",
+   "module",
+   "pcb",
+   "power"
+  ],
+  "aliases": [
+   "70x39x30",
+   "可調式直流電源模組",
+   "DC-DC 電源轉換器",
+   "金屬外殼電源板"
+  ],
+  "model": "Unidentified",
+  "revision": "Unconfirmed",
+  "description": "For visual reference and layout. Origin at base centre, input at negative X.",
+  "fidelity": "approximate",
+  "limitations": "Only closed exterior dimensions annotated. Board layout, holes, sheet thickness and components estimated from images. Verify before fabrication."
+ },
+ {
+  "id": "dc-dc-70x39-open-approx",
+  "name": "Adjustable DC-DC converter, 70x39 mm (lid removed)",
+  "format": "STEP",
+  "file": "electronics/dc-dc-70x39-open.step",
+  "units": "mm",
+  "size_bytes": 3189196,
+  "sha256": "d58d419dbecddfa40b99054b7a7a0df1107bd9278010485a310a38bda34306d9",
+  "bbox_mm": [
+   70.0,
+   39.0,
+   30.0
+  ],
+  "solids": 133,
+  "source": "Four user-supplied product images, closed dimensions 70 x 39 x 30 mm. Generated in design/reference-models/dc-dc-70x39/.",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "approximate",
+   "converter",
+   "dc-dc",
+   "module",
+   "pcb",
+   "power"
+  ],
+  "aliases": [
+   "70x39x30",
+   "可調式直流電源模組",
+   "DC-DC 電源轉換器",
+   "金屬外殼電源板"
+  ],
+  "model": "Unidentified",
+  "revision": "Unconfirmed",
+  "description": "For visual reference and layout. Origin at base centre, input at negative X.",
+  "fidelity": "approximate",
+  "limitations": "Only closed exterior dimensions annotated. Board layout, holes, sheet thickness and components estimated from images. Verify before fabrication."
+ },
+ {
   "id": "driver-57-closed-loop",
   "name": "57 closed-loop stepper driver",
   "format": "STEP",
