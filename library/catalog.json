@@ -904,6 +904,105 @@
   ]
  },
  {
+  "id": "ms-1000-approx",
+  "name": "MS-1000 switching power supply, 238 x 125 x 65 mm",
+  "format": "STEP",
+  "file": "electronics/ms-1000.step",
+  "units": "mm",
+  "size_bytes": 4320103,
+  "sha256": "524a10c7bf387fcaacc8eefad4518ffad24dba4a7daef93000cc40101fda00ce",
+  "bbox_mm": [
+   238.0,
+   125.0,
+   65.0
+  ],
+  "solids": 87,
+  "source": "User dimension drawing and terminal photos. Generated from design/reference-models/ms-1000/",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "AC-DC",
+   "PSU",
+   "power-supply"
+  ],
+  "aliases": [
+   "電源供應器",
+   "開關電源",
+   "MS1000"
+  ],
+  "model": "MS-1000",
+  "description": "230 x 111 mm mounting pattern, nine terminals, 16 front vents. Terminal end at -X.",
+  "fidelity": "approximate",
+  "limitations": "External layout reference. Estimated hole diameters, terminal and panel details. Output variant and fit unverified. Internal components simplified or omitted."
+ },
+ {
+  "id": "ms-500-600-approx",
+  "name": "MS-500 / MS-600 switching power supply, with mounting ears, 150 x 132 mm pattern",
+  "format": "STEP",
+  "file": "electronics/ms-500-600.step",
+  "units": "mm",
+  "size_bytes": 6469522,
+  "sha256": "5bab5740f1501966d8f85da6c391349e44c217bf8afe71ed0f7575be620307cc",
+  "bbox_mm": [
+   215.0,
+   144.0,
+   50.0
+  ],
+  "solids": 97,
+  "source": "User dimension drawing and terminal photos. Generated from design/reference-models/ms-500-600/",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "AC-DC",
+   "PSU",
+   "power-supply"
+  ],
+  "aliases": [
+   "電源供應器",
+   "開關電源",
+   "MS500",
+   "MS600",
+   "MS-500",
+   "MS-600"
+  ],
+  "model": "MS-500 / MS-600",
+  "description": "215 x 115 x 50 mm chassis, top fan grille and nine terminals, with mounting ears, 150 x 132 mm pattern. Terminal end at -X.",
+  "fidelity": "approximate",
+  "limitations": "External layout reference. Estimated hole diameters, terminal and panel details, ear outline and thickness. Output variant and fit unverified. Internal components simplified or omitted."
+ },
+ {
+  "id": "ms-500-600-bare-approx",
+  "name": "MS-500 / MS-600 switching power supply, 215 x 115 x 50 mm body without ears",
+  "format": "STEP",
+  "file": "electronics/ms-500-600-bare.step",
+  "units": "mm",
+  "size_bytes": 6343232,
+  "sha256": "1731bb7aae2fec5b6a1f7dc422ded95716db4bcbe6bead9b8bc204e1635da714",
+  "bbox_mm": [
+   215.0,
+   115.0,
+   50.0
+  ],
+  "solids": 93,
+  "source": "User dimension drawing and terminal photos. Generated from design/reference-models/ms-500-600/",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "AC-DC",
+   "PSU",
+   "power-supply"
+  ],
+  "aliases": [
+   "電源供應器",
+   "開關電源",
+   "MS500",
+   "MS600",
+   "MS-500",
+   "MS-600"
+  ],
+  "model": "MS-500 / MS-600",
+  "description": "215 x 115 x 50 mm chassis, top fan grille and nine terminals, 215 x 115 x 50 mm body without ears. Terminal end at -X.",
+  "fidelity": "approximate",
+  "limitations": "External layout reference. Estimated hole diameters, terminal and panel details. Output variant and fit unverified. Internal components simplified or omitted."
+ },
+ {
   "id": "nikon-p900-body",
   "name": "Nikon Coolpix P900 body (reference mesh)",
   "format": "STL",
