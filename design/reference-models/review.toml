@@ -1,0 +1,29 @@
+# Each entry also requires out/<name>.step, preview.png and section.png.
+[ms-1000]
+inputs = ["../psu_common.py"]
+extra_steps = ["strip"]
+views = ["terminals", "guard", "face", "bottom"]
+
+[ms-500-600]
+inputs = ["../psu_common.py"]
+extra_steps = ["ms-500-600-bare"]
+views = ["terminals", "top", "bottom"]
+
+[dc-dc-70x39]
+parts = true
+extra_steps = ["dc-dc-70x39-open"]
+views = ["inside", "transverse"]
+
+[can-vp230]
+parts = true
+inputs = ["../../../library/electronics/soic-8-3.9x4.9-p1.27.step", "../../../library/electronics/header-1x2.step"]
+extra_steps = ["logic"]
+views = ["terminal", "wire", "bends", "side"]
+
+[bmi270-v13]
+parts = true
+inputs = ["../../../library/electronics/header-1x10.step"]
+views = ["header"]
+
+[mini-4r7]
+parts = true

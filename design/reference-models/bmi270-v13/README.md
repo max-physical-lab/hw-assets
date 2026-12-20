@@ -11,7 +11,7 @@
 於 hw-assets 根目錄執行以下命令。需有相鄰的 hw-assets 完整 LFS checkout、uv、khana 及 Arial 字型。
 
 ```sh
-jobdesk review bmi270-v13
+./review bmi270-v13
 ```
 
 輸出為本目錄下的 `out/bmi270-v13.step` 與 `out/header-1x10.step`。重匯驗證板件尺寸、實體有效性、分組、孔道與干涉。

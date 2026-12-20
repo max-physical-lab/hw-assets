@@ -20,7 +20,7 @@
 在 hw-assets 根目錄執行以下指令。需要 uv、khana、make 及 cadgen。建置後的 STEP 和檢查報告在本目錄 out/。驗證項目包括重新匯入、實體有效性、外形、分組、干涉與上蓋直線取出空間。
 
 ```sh
-jobdesk review dc-dc-70x39
+./review dc-dc-70x39
 ```
 
 [上蓋截面](section.png) · [橫截面](transverse.png)

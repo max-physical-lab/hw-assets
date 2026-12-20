@@ -8,7 +8,6 @@ Editable generators, checks and previews for the catalogued board and enclosure 
 - [mini-4r7](mini-4r7/) generates `library:mini-4r7-approx`. The drawing specifies a 17.5 × 12 mm PCB, 1.2 mm thick and 4.5 mm overall. The inductor marking does not establish the converter model.
 - [bmi270-v13](bmi270-v13/) generates `library:bmi270-v13-approx` from a photograph scaled with a presumed 2.54 mm pitch. The loose `library:pinheader-1x10-vertical` is the original KiCad STEP by kicad StepUp (2017), [CC BY-SA 4.0 with KiCad exception](../../library/licenses/KiCad-packages3D-LICENSE.md).
 - [can-vp230](can-vp230/) generates `library:can-vp230-approx`. The 28.2 × 11.1 mm drawing describes the PCB. Allow extra space for the right-angle header. The [TI VP230 marking](https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf) identifies the likely IC family only.
-
 - [ms-1000](ms-1000/) generates `library:ms-1000-approx`. The 238 × 125 × 65 mm enclosure includes its mounting tabs on a 230 × 111 mm pattern.
 - [ms-500-600](ms-500-600/) generates `library:ms-500-600-approx` with mounting ears on a 150 × 132 mm pattern and `library:ms-500-600-bare-approx` for the 215 × 115 × 50 mm body alone. Both share a datum. The terminal order differs from MS-1000.
 
@@ -16,13 +15,23 @@ See each model's README and catalog entry for estimated dimensions and unconfirm
 
 ## 檢查新模型
 
-在 hw-assets 根目錄送一次任務。沿用同層 cad-sim-validation 的 `lab cad` 執行 Makefile，成功才跑模型的 `snapshots.sh`。可設定 LAB 指向另一個 lab 執行檔。
+在 hw-assets 根目錄執行。每個模型只印一行，先看連結的總覽圖，再放大變更涉及的視角。
 
 ```sh
-jobdesk review mini-4r7
+./review ms-1000 ms-500-600
+./review --plan can-vp230
+./review --fresh mini-4r7
 ```
 
-先看模型目錄下的 `out/review.png`，再放大本次變更涉及的圖。每次檢查都保留完整 `out/review.log`，失敗時只印最後 16 行。無 ImageMagick 時直接看各張 PNG，無 jq 時從 `out/mechanism.json` 讀取警告與略過項目。
+| 變動 | 自動執行 |
+| --- | --- |
+| 來源、STEP、檢查報告及視圖均相符 | 核對 SHA-256 後沿用，不排隊 |
+| 只改快照腳本、圖檔缺漏或上次出圖失敗 | 只送 `review-views` |
+| 改幾何、共用元件、STEP、檢查報告，或指定 `--fresh` | 先送 `review-cad`，通過才送 `review-views` |
+
+`--plan` 只列需要的階段。`./review` 自行送 jobdesk，不要再套一層 jobdesk。原有 `jobdesk review <模型>` 仍可用，會排一次隊。幾何階段沿用同層 cad-sim-validation 的 `lab cad`，可用 LAB 指定路徑。報告有警告、略過、干涉或局部檢查時停下，查 `out/mechanism.json` 和 `out/review.log`。通過後看 `out/review.png`，沒有 ImageMagick 時看個別 PNG。`out/review.json` 保存本機各階段的輸入、產物雜湊和秒數。
+
+共用輸入及必備視圖登記在 [review.toml](review.toml)。模型目錄的 Python、Makefile、主 STEP、檢查報告、preview 和 section 是預設項目。依賴額外檔案時補上 inputs，使用 hwparts 產生器則設 parts = true。未登記的外部目錄每次從頭建置。未追蹤的系統字型、工具內部相依環境或外部設定有變動時用 `--fresh`。只在本機可信工作區重用，這些記錄無法替代實物驗證。
 
 - 排針、端子、插槽要檢查出線方向、彎折位置、相對板面高度及對插空間。比對原圖與側面或剖面，整體尺寸正確也可能有局部錯誤。
 - 適用於 mini-4r7、bmi270-v13、dc-dc-70x39、can-vp230、ms-1000、ms-500-600。舊有 pcb-66x41 與 limyee-q10 仍按各自 README 重建。

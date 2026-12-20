@@ -63,8 +63,8 @@ def test_failed_save_cleans_up_model(catalog, monkeypatch, tmp_path):
 
 def test_bundle_integrity(catalog, tmp_path, monkeypatch):
     def convert(step, glb, png):
-        glb.write_bytes(b"preview")
-        png.write_bytes(b"image")
+        glb.write_bytes(b"glTFpreview")
+        png.write_bytes(b"\x89PNG\r\n\x1a\nimage")
 
     monkeypatch.setattr(bundle, "_convert", convert)
     zip_path = tmp_path / "kit.zip"
@@ -77,8 +77,8 @@ def test_bundle_integrity(catalog, tmp_path, monkeypatch):
         assert len(entries) == 2
         for entry in entries:
             assert kit.read(entry["file"]).decode() == entry["id"]
-            assert kit.read(entry["glb"]) == b"preview"
-            assert kit.read(entry["preview"]) == b"image"
+            assert kit.read(entry["glb"]) == b"glTFpreview"
+            assert kit.read(entry["preview"]) == b"\x89PNG\r\n\x1a\nimage"
     original = zip_path.read_bytes()
     library.path("closed").write_bytes(b"different")
     assert main(args) == 2
@@ -127,3 +127,34 @@ def test_review_failure_hides_old_sheet_and_keeps_full_log(tmp_path):
     assert run.returncode != 0 and not (out / "review.png").exists()
     assert "first-message" in (out / "review.log").read_text()
     assert "first-message" not in run.stderr and "final-error" in run.stderr
+
+
+def test_verify_bundle_without_lfs(catalog, tmp_path, monkeypatch):
+    def convert(step, glb, png):
+        glb.write_bytes(b"glTFpreview")
+        png.write_bytes(b"\x89PNG\r\n\x1a\nimage")
+
+    monkeypatch.setattr(bundle, "_convert", convert)
+    target = tmp_path / "kit.zip"
+    bundle.bundle(["open"], target)
+    library.path("open").unlink()
+    assert main(["verify-bundle", str(target)]) == 0
+    with ZipFile(target) as z:
+        data = {name: z.read(name) for name in z.namelist()}
+    for member in ("open.step", "open.glb", "open.png", "catalog.json"):
+        with ZipFile(target, "w") as z:
+            for name, content in data.items():
+                z.writestr(name, b"corrupt" if name == member else content)
+        assert main(["verify-bundle", str(target)]) == 2
+
+
+def test_bad_archive_never_replaces_delivery(catalog, tmp_path, monkeypatch):
+    def convert(step, glb, png):
+        glb.write_bytes(b"glTFpreview")
+        png.write_bytes(b"wrong")
+
+    monkeypatch.setattr(bundle, "_convert", convert)
+    target = tmp_path / "kit.zip"
+    target.write_bytes(b"previous")
+    assert main(["bundle", "open", "--out", str(target)]) == 2
+    assert target.read_bytes() == b"previous"

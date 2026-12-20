@@ -24,4 +24,4 @@
 
 ## 重建與檢查
 
-在 hw-assets 根目錄執行 `jobdesk review ms-500-600`。幾何參數見 [spec.py](spec.py)。未找到可核對同款外形與孔距的現成 STEP。採用 [build123d SlotArc](https://build123d.readthedocs.io/en/stable/reference/objects.html) 建立風扇弧槽。兩版均回讀 STEP，核對尺寸、有效實體、安裝孔及護蓋對起子的遮擋。含耳版另檢查群組內各實體重疊，並由 khana 檢查群組間干涉。僅適用於模型的靜態幾何。
+在 hw-assets 根目錄執行 `./review ms-500-600`。幾何參數見 [spec.py](spec.py)。未找到可核對同款外形與孔距的現成 STEP。採用 [build123d SlotArc](https://build123d.readthedocs.io/en/stable/reference/objects.html) 建立風扇弧槽。兩版均回讀 STEP，核對尺寸、有效實體、安裝孔及護蓋對起子的遮擋。含耳版另檢查群組內各實體重疊，並由 khana 檢查群組間干涉。僅適用於模型的靜態幾何。

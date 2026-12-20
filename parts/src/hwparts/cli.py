@@ -104,6 +104,13 @@ def cmd_bundle(a) -> int:
     return 0
 
 
+def cmd_verify_bundle(a) -> int:
+    from .bundle import verify
+    rows = verify(Path(a.archive))
+    out(a, rows, f"{len(rows)} models verified against catalog: {a.archive}")
+    return 0
+
+
 def cmd_add(a) -> int:
     e = library.add(Path(a.file), id=a.id, name=a.name, category=a.category, tags=a.tag,
                     source=a.source, license=a.license, **_metadata(a))
@@ -189,6 +196,8 @@ def main(argv: list[str] | None = None) -> int:
     s = add("bundle", cmd_bundle, "pack local STEP, GLB, PNG and metadata for library references")
     s.add_argument("refs", nargs="+")
     s.add_argument("--out", required=True, help="destination .zip")
+    s = add("verify-bundle", cmd_verify_bundle, "check a ZIP against this catalog without CAD or LFS")
+    s.add_argument("archive")
     s = add("check", cmd_check, "validate library catalog and build every part with defaults")
     s.add_argument("--deep", action="store_true", help="re-hash every library file (needs LFS content)")
     a = p.parse_args(argv)

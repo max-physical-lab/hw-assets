@@ -11,4 +11,4 @@
 
 ## 重建
 
-於 hw-assets 執行 `jobdesk review ms-1000`。輸出 `out/ms-1000.step`。回讀檢查外形、實體有效性、組內重疊、耳孔、耳板上方 Ø8 以及端子上方 Ø6 通道，另由 khana 檢查組間干涉。查看[外觀](preview.png)、[端子](terminals.png)、[護蓋特寫](guard.png)、[底面](bottom.png)和[穿過底板的剖面](section.png)。
+於 hw-assets 執行 `./review ms-1000`。輸出 `out/ms-1000.step`。回讀檢查外形、實體有效性、組內重疊、耳孔、耳板上方 Ø8 以及端子上方 Ø6 通道，另由 khana 檢查組間干涉。查看[外觀](preview.png)、[端子](terminals.png)、[護蓋特寫](guard.png)、[底面](bottom.png)和[穿過底板的剖面](section.png)。

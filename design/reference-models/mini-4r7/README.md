@@ -13,5 +13,5 @@
 在 hw-assets 根目錄執行以下指令。使用 uv、khana 和 make。產物在本目錄 `out/mini-4r7.step`，自動重讀 STEP 驗證外形、實體、孔路及干涉。
 
 ```sh
-jobdesk review mini-4r7
+./review mini-4r7
 ```

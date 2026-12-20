@@ -21,5 +21,5 @@
 從 hw-assets 完整 LFS checkout 執行，需 uv、khana、cadgen、Arial。建置後重讀 STEP 檢查外形、分組、孔道、兩個接線口及實體干涉。產物位於 `out/can-vp230.step`。
 
 ```sh
-jobdesk review can-vp230
+./review can-vp230
 ```

@@ -16,8 +16,9 @@ parts/golden/  committed reference outputs (tests regenerate and compare)
 | --- | --- |
 | 查已入庫的成品 | `uv run --project parts hwparts find VP230 --library-only --limit 3` |
 | 連參數化零件一起查 | `uv run --project parts hwparts find M3杯頭螺絲` |
-| 改完模型，檢查幾何和視圖 | `jobdesk review can-vp230` |
+| 改完模型，檢查幾何和視圖 | `./review can-vp230` |
 | 交付已入庫的版本 | `jobdesk pack out/can.zip can-vp230-approx` |
+| 核對收到的 ZIP | `uv run --project parts hwparts verify-bundle out/can.zip` |
 | 核對整庫與生成器 | `jobdesk catalog` |
 
 `--library-only` 跳過 CAD 生成器，適合查板號、SKU 與既有模型。`--limit` 顯示前幾筆並提示總數，要查完整清單就移除。查不到時，移除這兩個選項再查一次。`review` 產生候選版本，[先看總覽和局部圖](design/reference-models/README.md#檢查新模型)，確認後才更新庫內 STEP。`pack` 只打包已入庫版本，可以列多個 ID。
@@ -63,7 +64,7 @@ uv run hwparts resolve library:bmi270-v13-approx
 jobdesk pack out/boards.zip bmi270-v13-approx pinheader-1x10-vertical mini-4r7-approx
 ```
 
-`bundle` 使用本機 cadgen，核對每份 STEP 的 SHA-256，依該檔案產生 GLB 和 PNG。壓縮檔內的 `catalog.json` 含檔名、來源、授權、尺寸、限制及已記錄的產品連結。重複引用只收一次。失敗保留原 ZIP，成功才取代指定檔。這是本機交付工具，對外分享前須核對每件模型的授權。剖面和實體驗收仍由[模型檢查流程](design/reference-models/README.md)負責。
+`bundle` 使用本機 cadgen，核對每份 STEP 的 SHA-256，依該檔案產生 GLB 和 PNG。壓縮檔內的 `catalog.json` 含檔名、來源、授權、尺寸、限制及已記錄的產品連結。重複引用只收一次。寫完會回讀 ZIP，比對 STEP 雜湊、目錄資料、預覽格式、壓縮檔 CRC 和必要授權，失敗保留原 ZIP。轉移後可用 `verify-bundle` 對照相同版本的 catalog，不需要下載 LFS 檔案。無 CAD 環境時，在 repo 根目錄執行 `PYTHONPATH=parts/src uv run --no-project --python 3.13 python -m hwparts.cli verify-bundle out/can.zip`。校驗只確認檔案內容和目錄一致，仍需看圖確認外觀。這是本機交付工具，對外分享前須核對每件模型的授權。剖面和實體驗收仍由[模型檢查流程](design/reference-models/README.md)負責。
 
 ### 新增或補資料
 

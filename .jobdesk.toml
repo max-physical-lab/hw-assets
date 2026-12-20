@@ -11,3 +11,9 @@ cmd = "uv run --project parts hwparts check --deep"
 [task.test]
 cmd = "uv run --project parts pytest -q"
 each = true
+
+[task.review-cad]
+cmd = "uv run --no-project --python 3.13 python design/reference-models/review.py --stage cad"
+
+[task.review-views]
+cmd = "uv run --no-project --python 3.13 python design/reference-models/review.py --stage views"
