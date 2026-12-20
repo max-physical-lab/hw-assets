@@ -82,6 +82,16 @@ jobdesk catalog
 
 `add` 和 `edit` 共用別名、廠商、型號、版本、描述、精度、限制及產品網址。批次編輯只變更指定欄位。多次傳入 `--alias` 會整組替換別名。傳入 `--product-url ''` 清除網址。編號不存在或連結不合法時整批不寫入。
 
+## STEP 幾何驗收
+
+在 `hw-assets` 根目錄執行
+
+```sh
+jobdesk run --why "Check STEP" -- uv run --project parts hwparts check-step model.step --bbox 33 16 8
+```
+
+`--bbox X Y Z` 為選填的軸向尺寸，單位 mm，預設容差 0.001 mm，可用 `--tolerance` 調整。省略時仍檢查實體有效性、正體積與所有實體配對的穿透。接觸允許，交集體積大於 0.000001 mm³ 視為干涉。失敗回傳非零退出碼，`--json` 可輸出摘要供程式使用。此檢查無法確認孔位、方向、外觀或實物配合，仍需依圖核對。
+
 ## Reuse workflow and identity
 
 Search with `hwparts find <name or alias> --json`, inspect candidates with `hwparts info library:<id>`, and resolve the selected ID before creating a new model. A component family or processor name alone does not establish an exact board revision. Entries may include `aliases`, `manufacturer`, `model`, `revision`, `description`, `fidelity`, and `limitations`. Fidelity and limitations describe the represented geometry, not a fit guarantee. Source, license and units remain in every catalog entry. If no compatible entry exists, prefer an appropriately licensed vendor or community model, otherwise make a clearly identified approximation and register it for future reuse. The KiCad 3D libraries and PartCAD provide established references for reusable models and metadata.

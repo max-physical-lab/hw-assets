@@ -111,6 +111,13 @@ def cmd_verify_bundle(a) -> int:
     return 0
 
 
+def cmd_check_step(a) -> int:
+    from .stepcheck import check_step
+    data = check_step(a.file, a.bbox, a.tolerance)
+    out(a, data, f"{data['solids']} solids, {data['pairs']} pairs, size {data['size_mm']} mm: ok")
+    return 0
+
+
 def cmd_add(a) -> int:
     e = library.add(Path(a.file), id=a.id, name=a.name, category=a.category, tags=a.tag,
                     source=a.source, license=a.license, **_metadata(a))
@@ -198,6 +205,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--out", required=True, help="destination .zip")
     s = add("verify-bundle", cmd_verify_bundle, "check a ZIP against this catalog without CAD or LFS")
     s.add_argument("archive")
+    s = add("check-step", cmd_check_step, "check STEP solids, size and overlaps")
+    s.add_argument("file")
+    s.add_argument("--bbox", nargs=3, type=float, metavar=("X", "Y", "Z"))
+    s.add_argument("--tolerance", type=float, default=0.001, help="size tolerance in mm")
     s = add("check", cmd_check, "validate library catalog and build every part with defaults")
     s.add_argument("--deep", action="store_true", help="re-hash every library file (needs LFS content)")
     a = p.parse_args(argv)
