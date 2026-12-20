@@ -44,6 +44,41 @@
   ]
  },
  {
+  "id": "bmi270-v13-approx",
+  "name": "BMI270 V1.3 inertial sensor breakout, 7+3 contacts",
+  "format": "STEP",
+  "file": "electronics/bmi270-v13.step",
+  "units": "mm",
+  "size_bytes": 2425451,
+  "sha256": "17252fc82afc55762773974dd7483a42f6a0a1495e092de35c39a3a501ac3771",
+  "bbox_mm": [
+   18.0,
+   15.0,
+   2.7
+  ],
+  "solids": 88,
+  "source": "User-provided photos. Generated in design/reference-models/bmi270-v13/.",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "approximate",
+   "imu",
+   "module",
+   "pcb",
+   "sensor"
+  ],
+  "aliases": [
+   "BMI270 V1.3",
+   "六軸感測器",
+   "慣性感測器",
+   "陀螺儀"
+  ],
+  "model": "BMI270 breakout",
+  "revision": "V1.3 (silkscreen)",
+  "fidelity": "approximate",
+  "description": "Blue board without installed header. Scaled using assumed 2.54 mm pitch.",
+  "limitations": "Board size, mounting holes, thickness and component placement estimated. Check physical module before fabrication."
+ },
+ {
   "id": "dc-dc-70x39-approx",
   "name": "Adjustable DC-DC converter, 70x39 mm (closed)",
   "format": "STEP",
@@ -640,6 +675,40 @@
   "limitations": "Images are not labeled Q10. Port positions, wall thickness, cover construction and vents inferred from pictures."
  },
  {
+  "id": "mini-4r7-approx",
+  "name": "Mini DC-DC converter with 4R7 inductor, 17.5 x 12 mm",
+  "format": "STEP",
+  "file": "electronics/mini-4r7.step",
+  "units": "mm",
+  "size_bytes": 2120138,
+  "sha256": "217f9e956872d6dc790b6d8d6e5cd9f60a03cb3471f2de64bb9fe36bf365b834",
+  "bbox_mm": [
+   17.5,
+   12.0,
+   4.5
+  ],
+  "solids": 67,
+  "source": "User-provided photos. Generated in design/reference-models/mini-4r7/.",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "approximate",
+   "dc-dc",
+   "module",
+   "pcb",
+   "power"
+  ],
+  "aliases": [
+   "迷你電源板",
+   "電源轉換器",
+   "17.5x12x4.5",
+   "4R7"
+  ],
+  "fidelity": "approximate",
+  "revision": "Unknown",
+  "description": "17.5 × 12 × 4.5 mm, 1.2 mm PCB per supplied drawing.",
+  "limitations": "4R7 is the inductor marking. Board model and ratings unconfirmed. Some hole positions, packages and solder details estimated."
+ },
+ {
   "id": "motor-57hsc45",
   "name": "57HSC45 57mm stepper motor",
   "format": "STEP",
@@ -1234,6 +1303,36 @@
    "2.54mm",
    "pin-header"
   ]
+ },
+ {
+  "id": "pinheader-1x10-vertical",
+  "name": "Pin header 1x10 male straight 2.54 mm",
+  "format": "STEP",
+  "file": "electronics/header-1x10.step",
+  "units": "mm",
+  "size_bytes": 356629,
+  "sha256": "a2f7a9c513c3be0cbd5de8cdd22fdbf1c2e3510c72d682fd089d252fe71b9dc7",
+  "bbox_mm": [
+   2.54,
+   25.4,
+   11.54
+  ],
+  "solids": 1,
+  "source": "Copyright (C) 2017, kicad StepUp. Unmodified STEP from https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/master/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x10_P2.54mm_Vertical.step",
+  "license": "CC-BY-SA-4.0 with KiCad exception. See library/licenses/KiCad-packages3D-LICENSE.md and embedded notice.",
+  "tags": [
+   "2.54mm",
+   "kicad",
+   "pin-header",
+   "vertical"
+  ],
+  "aliases": [
+   "直排針",
+   "1×10 直排",
+   "PinHeader_1x10_P2.54mm_Vertical"
+  ],
+  "description": "Straight breakaway strip supplied loose in the BMI270 V1.3 reference photo.",
+  "limitations": "Standard KiCad geometry. Actual pin lengths unverified."
  },
  {
   "id": "pinheader-1x11-ra",
