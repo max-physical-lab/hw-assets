@@ -98,12 +98,32 @@ def test_interrupted_conversion_keeps_previous_delivery(catalog, tmp_path, monke
 
 
 def test_check_flags_tracking_parameters(catalog, monkeypatch, capsys):
-    from hwparts import cli
+    from hwparts import core
 
-    monkeypatch.setattr(cli, "PARTS", {})
+    monkeypatch.setattr(core, "PARTS", {})
     entries = library.load()
     entries[0]["product_url"] = "https://item.taobao.com/item.htm?id=42&mi_id=private"
     catalog.write_text(json.dumps(entries))
     capsys.readouterr()
     assert main(["check", "--json"]) == 1
     assert json.loads(capsys.readouterr().out)["problems"] == ["closed: use canonical product_url"]
+
+
+def test_review_failure_hides_old_sheet_and_keeps_full_log(tmp_path):
+    import os
+    import subprocess
+    from pathlib import Path
+
+    review = Path(__file__).resolve().parents[2] / "design/reference-models/review.sh"
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "review.png").write_bytes(b"previous")
+    (tmp_path / "snapshots.sh").write_text("exit 0\n")
+    lab = tmp_path / "lab"
+    lab.write_text("#!/bin/sh\necho first-message\ni=0\nwhile [ $i -lt 20 ]; do echo detail; i=$((i+1)); done\necho final-error\nexit 1\n")
+    lab.chmod(0o755)
+    run = subprocess.run([review, tmp_path], env={**os.environ, "LAB": str(lab)},
+                         capture_output=True, text=True)
+    assert run.returncode != 0 and not (out / "review.png").exists()
+    assert "first-message" in (out / "review.log").read_text()
+    assert "first-message" not in run.stderr and "final-error" in run.stderr

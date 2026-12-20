@@ -8,6 +8,20 @@ parts/     uv package `hwparts`: screw nut washer heatset resistor capacitor ic 
 parts/golden/  committed reference outputs (tests regenerate and compare)
 ```
 
+## 常用操作
+
+從 hw-assets 根目錄執行，先選最短的一條路。
+
+| 目的 | 指令 |
+| --- | --- |
+| 查已入庫的成品 | `uv run --project parts hwparts find VP230 --library-only --limit 3` |
+| 連參數化零件一起查 | `uv run --project parts hwparts find M3杯頭螺絲` |
+| 改完模型，檢查幾何和視圖 | `jobdesk review can-vp230` |
+| 交付已入庫的版本 | `jobdesk pack out/can.zip can-vp230-approx` |
+| 核對整庫與生成器 | `jobdesk catalog` |
+
+`--library-only` 跳過 CAD 生成器，適合查板號、SKU 與既有模型。`--limit` 顯示前幾筆並提示總數，要查完整清單就移除。查不到時，移除這兩個選項再查一次。`review` 產生候選版本，[先看總覽和局部圖](design/reference-models/README.md#檢查新模型)，確認後才更新庫內 STEP。`pack` 只打包已入庫版本，可以列多個 ID。
+
 ## Agent quickstart (run in `parts/`, or anywhere after installing)
 ```bash
 uv run hwparts find nema17 --json              # library models + generators matching all words
@@ -16,7 +30,7 @@ uv run hwparts make screw -p size=M3 -p length=10 --out out   # -> out/screw.{st
 uv run hwparts make bearing -p designation=608zz --json
 uv run hwparts resolve 'part:standoff?preset=R30-3001002&_fmt=stl'   # ref -> cached local file
 uv run hwparts add model.step --category motors --tag stepper --source "<url>" --license "<licence>"
-uv run hwparts check                           # catalog integrity + every part builds with defaults
+jobdesk catalog                               # catalog integrity + every part builds with defaults
 ```
 Every `make` validates (solid valid, volume > 0, bbox/length vs spec, part-specific checks) and refuses to export on failure. JSON spec holds params, volume, mass (density stated), bbox, checks. Units mm. Threads are off by default (`-p threads=true` for helical geometry, slow, big files).
 
@@ -43,12 +57,10 @@ Many library files are third-party downloads with unrecorded or non-commercial t
 在 `parts/` 執行。先用型號、尺寸、別名或商品編號查庫。找到可用的版本，直接用 `resolve` 取得原檔，或用 `bundle` 交付多件。兩者都沿用既有 STEP，無須重跑建模。
 
 ```sh
-uv run hwparts find 6289225374585 --json
+uv run hwparts find 6289225374585 --library-only
 uv run hwparts info library:bmi270-v13-approx
 uv run hwparts resolve library:bmi270-v13-approx
-jobdesk run --why "Package boards" -- uv run hwparts bundle \
-  library:bmi270-v13-approx library:pinheader-1x10-vertical library:mini-4r7-approx \
-  --out ../out/boards.zip
+jobdesk pack out/boards.zip bmi270-v13-approx pinheader-1x10-vertical mini-4r7-approx
 ```
 
 `bundle` 使用本機 cadgen，核對每份 STEP 的 SHA-256，依該檔案產生 GLB 和 PNG。壓縮檔內的 `catalog.json` 含檔名、來源、授權、尺寸、限制及已記錄的產品連結。重複引用只收一次。失敗保留原 ZIP，成功才取代指定檔。這是本機交付工具，對外分享前須核對每件模型的授權。剖面和實體驗收仍由[模型檢查流程](design/reference-models/README.md)負責。
@@ -64,7 +76,7 @@ jobdesk run --why "Register STEP" -- uv run hwparts add model.step \
   --revision V1 --fidelity approximate --limitations "Hole positions estimated"
 uv run hwparts edit library:dc-dc-70x39-approx library:dc-dc-70x39-open-approx \
   --product-url 'https://item.taobao.com/item.htm?id=1042657713104&skuId=6062653468272'
-jobdesk run --why "Check catalog" -- uv run hwparts check --deep
+jobdesk catalog
 ```
 
 `add` 和 `edit` 共用別名、廠商、型號、版本、描述、精度、限制及產品網址。批次編輯只變更指定欄位。多次傳入 `--alias` 會整組替換別名。傳入 `--product-url ''` 清除網址。編號不存在或連結不合法時整批不寫入。

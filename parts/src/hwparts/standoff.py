@@ -9,7 +9,6 @@ from bd_warehouse.thread import IsoThread
 from build123d import Align, Cylinder, Pos, RegularPolygon, extrude
 
 from .core import Built, part
-from .fastener import metric
 
 # part number: (size, body_length, flats, male_length, female_depth) - harwin.com/products/<part>
 HARWIN = {
@@ -40,6 +39,7 @@ def standoff(size: str = "M3", body_length: float = 10, flats: float = 5, male_l
         if preset not in HARWIN:
             raise ValueError(f"unknown preset {preset!r}; choose {sorted(HARWIN)}")
         size, body_length, flats, male_length, female_depth = HARWIN[preset]
+    from .fastener import metric
     sz = metric(size)
     d, pitch = (float(v) for v in sz[1:].split("-"))
     if female_depth > body_length:

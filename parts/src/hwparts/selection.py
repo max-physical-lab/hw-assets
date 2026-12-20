@@ -3,8 +3,6 @@ from __future__ import annotations
 
 import re
 
-from . import fastener
-
 FASTENERS = ("screw", "nut", "washer", "heatset")
 ELECTRONICS = ("ic", "resistor", "capacitor")
 ALIASES = {
@@ -20,6 +18,7 @@ ALIASES = {
 
 def options(name, size=None):
     if name in FASTENERS:
+        from . import fastener
         return fastener.options(name, size)
     if size is not None:
         raise ValueError("--size is for metric hardware")
@@ -32,6 +31,7 @@ def options(name, size=None):
 def matches(name, fn, query):
     terms = [name, fn.__doc__ or "", ALIASES.get(name, "")]
     if name in FASTENERS:
+        from . import fastener
         # Match size and head against the same row, never a Cartesian product.
         tokens = re.sub(r"(m[0-9]+(?:[.][0-9]+)?)", r" \1 ", query.casefold()).split()
         if not tokens:

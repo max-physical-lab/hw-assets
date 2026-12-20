@@ -10,8 +10,8 @@
 
 庫內 XL4005 及 70 × 39 mm 模組尺寸不同，查無可確認同版的完整 STEP。採用 [build123d 組裝與 STEP 範例](https://build123d.readthedocs.io/en/latest/how_to/import_export.html) 的分組方式。貼片來源為 hw-assets 版本 `eed58a325f923ef3b0dd1187e8650775ec8f7cdb` 的 `part:capacitor?package=1206`、0805、0603 與 `part:resistor?package=0603`。其餘幾何依照片估算。專案生成模型未另訂授權，原圖不隨附。
 
-在同層 cad-sim-validation 目錄執行以下指令。使用 uv、khana 和 make。產物在本目錄 `out/mini-4r7.step`，自動重讀 STEP 驗證外形、實體、孔路及干涉。
+在 hw-assets 根目錄執行以下指令。使用 uv、khana 和 make。產物在本目錄 `out/mini-4r7.step`，自動重讀 STEP 驗證外形、實體、孔路及干涉。
 
 ```sh
-jobdesk run --why "Build and verify 4R7 board" -- ./lab cad ../hw-assets/design/reference-models/mini-4r7
+jobdesk review mini-4r7
 ```

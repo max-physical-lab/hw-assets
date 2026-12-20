@@ -106,3 +106,28 @@ def test_product_url_round_trip(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["hwparts", "find", "456", "--json"])
     assert main() == 0
     assert json.loads(capsys.readouterr().out)["library"][0]["product_url"] == url
+
+
+def test_catalog_commands_skip_cad_in_clean_process():
+    code = """
+import sys
+from hwparts.cli import main
+assert main(["find", "header", "--library-only", "--limit", "3", "--json"]) == 0
+assert main(["info", "library:can-vp230-approx"]) == 0
+assert main(["resolve", "library:can-vp230-approx"]) == 0
+assert not {"build123d", "OCP", "bd_warehouse", "py_gearworks"}.intersection(sys.modules)
+"""
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    data, _ = json.JSONDecoder().raw_decode(result.stdout)
+    assert len(data["library"]) == 3 < data["total"]
+    assert not data["parts"]
+
+
+def test_generator_options_first():
+    code = """
+from hwparts import options
+assert options("screw", "M3")["variants"]
+from hwparts import PARTS
+assert {"screw", "standoff", "bearing", "gear_pair", "ic"} <= PARTS.keys()
+"""
+    subprocess.run([sys.executable, "-c", code], check=True)

@@ -16,9 +16,12 @@ See each model's README and catalog entry for estimated dimensions and unconfirm
 在 hw-assets 根目錄送一次任務。沿用同層 cad-sim-validation 的 `lab cad` 執行 Makefile，成功才跑模型的 `snapshots.sh`。可設定 LAB 指向另一個 lab 執行檔。
 
 ```sh
-jobdesk run --why "Check model and views" -- design/reference-models/review.sh design/reference-models/mini-4r7
+jobdesk review mini-4r7
 ```
 
+先看模型目錄下的 `out/review.png`，再放大本次變更涉及的圖。每次檢查都保留完整 `out/review.log`，失敗時只印最後 16 行。無 ImageMagick 時直接看各張 PNG，無 jq 時從 `out/mechanism.json` 讀取警告與略過項目。
+
+- 排針、端子、插槽要檢查出線方向、彎折位置、相對板面高度及對插空間。比對原圖與側面或剖面，整體尺寸正確也可能有局部錯誤。
 - 適用於 mini-4r7、bmi270-v13、dc-dc-70x39、can-vp230。舊有 pcb-66x41 與 limyee-q10 仍按各自 README 重建。
 - 新模型提供 `Makefile cad`、`snapshots.sh`、尺寸依據與驗證說明。產物放在 `out/`。板底在 Z=0 且 Z=0.6 mm 穿過板材的電路板可共用 `sh ../board-views.sh`，輸入為 `out/<目錄名>.step`。其他剖切位置請按模型另選。
 - 看過外觀和剖面才登錄。庫內 STEP 是交付基準，建置和預覽均不會覆寫它。已有模型直接走 [bundle](../../README.md#從查找到交付)，不需要另寫轉檔程式。

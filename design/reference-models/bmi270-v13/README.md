@@ -8,10 +8,10 @@
 - 庫存 1×10 為彎針。此處改用 [KiCad 原版直排針 STEP](https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/master/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x10_P2.54mm_Vertical.step)。Copyright © 2017 kicad StepUp, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with KiCad exception. Original, unmodified. Redistribution in a collection remains under CC BY-SA 4.0. See file header for terms. SHA-256 固定於 Makefile。照片中為未焊接的整條排針，保留獨立檔案。
 - 板件為專案產生，未另訂授權。使用 Arial 字形建立標記，絲印以 0.05 mm 凸起近似，小數點加大以利辨識及幾何檢查。原照片與字型檔未收錄。
 
-於 cad-sim-validation 執行以下命令。需有相鄰的 hw-assets 完整 LFS checkout、uv、khana 及 Arial 字型。
+於 hw-assets 根目錄執行以下命令。需有相鄰的 hw-assets 完整 LFS checkout、uv、khana 及 Arial 字型。
 
 ```sh
-jobdesk run --why "BMI270 CAD" -- ./lab cad ../hw-assets/design/reference-models/bmi270-v13
+jobdesk review bmi270-v13
 ```
 
 輸出為本目錄下的 `out/bmi270-v13.step` 與 `out/header-1x10.step`。重匯驗證板件尺寸、實體有效性、分組、孔道與干涉。

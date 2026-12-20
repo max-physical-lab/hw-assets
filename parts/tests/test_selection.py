@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from hwparts import refs
+from hwparts import core, refs
 from hwparts.cli import main
 
 
@@ -33,6 +33,18 @@ def test_identical_requests_reuse_step(tmp_path, monkeypatch):
     assert screw.is_file() and resistor.is_file() and screw != resistor
     def no_rebuild(*args, **kwargs):
         raise AssertionError("unexpected rebuild")
-    monkeypatch.setattr(refs.core, "make", no_rebuild)
+    monkeypatch.setattr(core, "make", no_rebuild)
     assert refs.resolve("part:screw?head=socket") == screw
     assert refs.resolve("part:resistor") == resistor
+
+
+def test_find_limit_preserves_total_and_default(capsys):
+    assert main(["find", "--json"]) == 0
+    all_matches = json.loads(capsys.readouterr().out)
+    assert set(all_matches) == {"library", "parts"}
+    n = len(all_matches["library"])
+    assert main(["find", "--limit", str(n + 1), "--json"]) == 0
+    limited = json.loads(capsys.readouterr().out)
+    assert limited["total"] == n + len(all_matches["parts"])
+    assert limited["parts"] == all_matches["parts"][:1]
+    assert main(["find", "--limit", "0"]) == 2

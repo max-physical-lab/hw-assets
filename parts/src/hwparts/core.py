@@ -141,3 +141,7 @@ def write(r: Result, out_dir: Path, stem: str | None = None, formats: tuple[str,
     jp.write_text(json.dumps(r.spec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     files["json"] = str(jp)
     return files
+
+
+# Decorated generators register here only when a caller needs the CAD core.
+from . import bearing, electronics, fastener, gear, standoff  # noqa: E402, F401

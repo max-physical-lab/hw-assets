@@ -8,7 +8,7 @@ import sys
 import subprocess
 from pathlib import Path
 
-from . import PARTS, core, library, refs as res
+from . import library, refs as res
 from .selection import ELECTRONICS, FASTENERS, matches, options
 
 
@@ -36,17 +36,33 @@ def cmd_find(a) -> int:
     q = " ".join(a.query).lower()
     lib = [{"ref": f"library:{e['id']}", "name": e["name"], "format": e["format"], "bbox_mm": e["bbox_mm"],
             "tags": e["tags"], **{k: e[k] for k in library.METADATA if k in e}} for e in library.find(q)]
-    parts = [{"ref": f"part:{n}", "doc": (f.__doc__ or "").strip().splitlines()[0]}
-             for n, f in PARTS.items() if matches(n, f, q)]
+    parts = []
+    if not getattr(a, "library_only", False):
+        from . import PARTS
+        parts = [{"ref": f"part:{n}", "doc": (f.__doc__ or "").strip().splitlines()[0]}
+                 for n, f in PARTS.items() if matches(n, f, q)]
+    total = len(lib) + len(parts)
+    limit = getattr(a, "limit", None)
+    if limit is not None:
+        if limit < 1:
+            raise ValueError("--limit must be positive")
+        lib = lib[:limit]
+        parts = parts[:limit - len(lib)]
     data = {"library": lib, "parts": parts}
-    out(a, data, "\n".join([*(f"{x['ref']:40s} {x['format']:5s} {x['bbox_mm']}  {x['name']}" for x in lib),
-                            *(f"{x['ref']:40s} generator  {x['doc']}" for x in parts)]) or "no match")
+    if limit is not None:
+        data["total"] = total
+    lines = [f"{x['ref']:40s} {x['format']:5s} {x['bbox_mm']}  {x['name']}" for x in lib]
+    lines.extend(f"{x['ref']:40s} generator  {x['doc']}" for x in parts)
+    if len(lines) < total:
+        lines.append(f"Showing {len(lines)} of {total}")
+    out(a, data, "\n".join(lines) or "no match")
     return 0 if lib or parts else 1
 
 
 def cmd_info(a) -> int:
     kind, _, name = a.ref.partition(":")
     if kind == "part":
+        from . import PARTS, core
         data = {"part": name, "doc": PARTS[name].__doc__, "params": core.param_schema(name)}
     else:
         data = library.get(name)
@@ -55,6 +71,7 @@ def cmd_info(a) -> int:
 
 
 def cmd_make(a) -> int:
+    from . import core
     r = core.make(a.part, **kv(a.param))
     if not r.ok:
         out(a, r.spec, "FAILED checks: " + ", ".join(c["name"] for c in r.spec["checks"] if not c["ok"]))
@@ -113,8 +130,9 @@ def cmd_check(a) -> int:
     for key in ("id", "sha256"):
         seen = [e[key] for e in cat]
         problems += [f"duplicate {key}: {v}" for v in {v for v in seen if seen.count(v) > 1}]
+    from . import core
     built = {}
-    for n in PARTS:
+    for n in core.PARTS:
         rr = core.make(n)
         built[n] = rr.ok
         if not rr.ok:
@@ -136,13 +154,15 @@ def main(argv: list[str] | None = None) -> int:
 
     s = add("find", cmd_find, "search library + part generators (all words must match; empty = list all)")
     s.add_argument("query", nargs="*")
+    s.add_argument("--library-only", action="store_true", help="skip CAD generators")
+    s.add_argument("--limit", type=int, help="cap displayed matches, library first")
     s = add("info", cmd_info, "part parameter schema or library entry: info part:screw | library:<id>")
     s.add_argument("ref")
     s = add("options", cmd_options, "list supported fastener sizes or electronic packages")
     s.add_argument("part", choices=FASTENERS + ELECTRONICS)
     s.add_argument("--size", help="metric size, e.g. M3")
     s = add("make", cmd_make, "generate a part: make screw -p size=M3 -p length=10 --out out/")
-    s.add_argument("part", choices=sorted(PARTS))
+    s.add_argument("part", help="generator name from hwparts find")
     s.add_argument("-p", "--param", action="append", default=[], metavar="k=v")
     s.add_argument("--out", default="out")
     s.add_argument("--stem")

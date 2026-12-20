@@ -1,0 +1,13 @@
+# Commands run from the repository root. Keep generated deliveries under out/.
+[task.review]
+cmd = "design/reference-models/review.sh"
+
+[task.pack]
+cmd = "uv run --project parts hwparts bundle --out"
+
+[task.catalog]
+cmd = "uv run --project parts hwparts check --deep"
+
+[task.test]
+cmd = "uv run --project parts pytest -q"
+each = true

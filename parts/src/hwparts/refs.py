@@ -11,7 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 from urllib.parse import parse_qsl
 
-from . import core, library
+from . import library
 from .paths import CACHE
 
 
@@ -37,7 +37,7 @@ def resolve(ref: str, fmt: str | None = None) -> Path:
             export_stl(import_step(str(src)), str(out))
         return out
     fmt = fmt or "step"
-    from . import fastener
+    from . import core, fastener
     params = core.coerce(name, q)
     if name == "screw" and "head" in params:
         params["head"] = fastener.HEAD_ALIASES.get(params["head"], params["head"])
