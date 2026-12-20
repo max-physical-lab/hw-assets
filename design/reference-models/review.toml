@@ -27,3 +27,7 @@ views = ["header"]
 
 [mini-4r7]
 parts = true
+
+[sii-1000-60]
+inputs = ["../psu_common.py"]
+views = ["terminals", "top", "side", "controls"]

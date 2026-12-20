@@ -1864,6 +1864,38 @@
   ]
  },
  {
+  "id": "sii-1000-60-approx",
+  "name": "SII-1000-60 adjustable power supply, 239 x 130 x 65 mm",
+  "format": "STEP",
+  "file": "electronics/sii-1000-60.step",
+  "units": "mm",
+  "size_bytes": 5295911,
+  "sha256": "81d66535dab45ab6a96f2a302c510702ab7ce6544677ce09bce3d68e045a0d2b",
+  "bbox_mm": [
+   239.0,
+   130.0,
+   65.0
+  ],
+  "solids": 101,
+  "source": "User-supplied SII-1000-60 dimensioned product photo and SII-1000~1200W terminal view. Generated from design/reference-models/sii-1000-60/",
+  "license": "Project-generated model; license not specified",
+  "tags": [
+   "AC-DC",
+   "PSU",
+   "power-supply"
+  ],
+  "aliases": [
+   "可調電源供應器",
+   "開關電源",
+   "MWIL",
+   "SII100060"
+  ],
+  "model": "SII-1000-60",
+  "description": "Photo marked 0-60 V, 16.7 A, 1000 W. Three AC contacts, green control connector, dual adjusters and two DC posts at -X.",
+  "fidelity": "approximate",
+  "limitations": "Only overall dimensions annotated. Underside mounting pattern unknown and omitted. Terminals, vents, side holes and panel details estimated. Interior simplified. Physical fit and electrical ratings unverified."
+ },
+ {
   "id": "stm32g474-board-66x41-approx",
   "name": "STM32 G474 66x41 board assembly (identity unverified)",
   "format": "STEP",
