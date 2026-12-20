@@ -15,6 +15,7 @@ from build123d import (
     extrude,
     fillet,
     import_step,
+    revolve,
 )
 from cad_khana.mechanism.assembly import Assembly
 import spec as s
@@ -79,18 +80,30 @@ def board():
     )
 
 
+def bent_pin(y):
+    """Revolve the square shank end through a quarter turn around the -Y axis."""
+    x, a, r = s.LOGIC_X, s.POST, s.BEND_R
+    start = s.T - s.TAIL
+    tangent_z = s.PIN_Z - r
+    vertical = box(x, y, start, a, a, tangent_z - start)
+    vertical = chamfer(vertical.faces().sort_by(Axis.Z)[0].edges(), 0.15)
+    axis = Axis((x - r, y, tangent_z), (0, -1, 0))
+    elbow = revolve(vertical.faces().sort_by(Axis.Z)[-1], axis, 90)
+    left = -s.L / 2 - s.EXT
+    tip = box((x - r + left) / 2, y, s.PIN_Z - a / 2, x - r - left, a, a)
+    tip = chamfer(tip.faces().sort_by(Axis.X)[0].edges(), 0.15)
+    return vertical + elbow + tip
+
+
 def headers():
     pins = []
     spacers = []
     for y in s.LOGIC_Y:
-        x = s.LOGIC_X
-        left = -s.L / 2 - s.EXT
-        wire = box((x + left) / 2, y, s.T + 1, x - left, 0.64, 0.64)
-        wire = chamfer(wire.edges().group_by(Axis.X)[0], 0.15)
-        wire = wire + box(x, y, s.T - s.TAIL, 0.64, 0.64, s.TAIL + 1.64)
-        pins.append(wire)
-        ins = box(x, y, s.T, 2.48, 2.49, 2.55)
-        spacers.append(chamfer(ins.edges().filter_by(Axis.Z), 0.29) - wire)
+        pins.append(bent_pin(y))
+        ins = box(s.LOGIC_X, y, s.T, 2.48, s.PITCH, s.SPACER)
+        ins = chamfer(ins.edges().filter_by(Axis.Z), 0.36)
+        bore = box(s.LOGIC_X, y, s.T - 0.1, s.POST, s.POST, s.SPACER + 0.2)
+        spacers.append(ins - bore)
     ref = Pos(s.CAN_X, s.PITCH / 2, s.T) * import_step(OUT / "yellow.step")
     center = box(s.CAN_X, 0, s.T, 3, 5.5, 2.54)
     return Compound(

@@ -1,7 +1,8 @@
 """Export, re-import, check the assembly and cable ports."""
 
 from itertools import combinations
-from build123d import Compound, Pos, Rot, Cylinder, import_step, export_step
+from math import isclose, pi
+from build123d import Axis, GeomType, Compound, Pos, Rot, Cylinder, import_step, export_step
 from assembly import OUT, model, disk
 import spec as s
 
@@ -38,3 +39,34 @@ for x, y, d in s.HOLES:
 for y in [-s.BUS / 2, s.BUS / 2]:
     gauge = Pos(12, y, s.T + s.WIRE_H) * Rot(0, 90, 0) * Cylinder(1.2, 5.8)
     assert not any(q & gauge for q in check.children[-1].solids())
+
+# Check the actual exported pin geometry independently of construction.
+
+headers = check.children[1]
+pins, spacers = headers.children[:2]
+assert len(pins.solids()) == len(spacers.solids()) == 4
+spacer_top = spacers.bounding_box().max.Z
+for y, pin in zip(
+    sorted(s.LOGIC_Y), sorted(pins.solids(), key=lambda p: p.bounding_box().center().Y)
+):
+    bb = pin.bounding_box()
+    assert abs(bb.center().Y - y) < 1e-5 and abs(bb.size.Y - s.POST) < 1e-5
+    assert abs(bb.min.X + s.L / 2 + s.EXT) < 1e-5
+    assert (
+        abs(bb.min.Z - (s.T - s.TAIL)) < 1e-5
+        and abs(bb.max.Z - s.PIN_Z - s.POST / 2) < 1e-5
+    )
+    assert bb.max.Z - s.POST - spacer_top > 0.5
+    arcs = sorted(pin.faces().filter_by(GeomType.CYLINDER), key=lambda f: f.radius)
+    assert len(arcs) == 2
+    for f, r in zip(arcs, [s.BEND_R - s.POST / 2, s.BEND_R + s.POST / 2]):
+        assert isclose(f.radius, r, abs_tol=1e-6)
+        assert isclose(f.area, pi * r * s.POST / 2, abs_tol=1e-6)
+    for face in (pin.faces().sort_by(Axis.X)[0], pin.faces().sort_by(Axis.Z)[0]):
+        assert 0 < face.area < s.POST**2
+print(
+    "Pin horizontal centre and underside clearance (mm)",
+    s.PIN_Z,
+    s.PIN_Z - s.POST / 2 - spacer_top,
+)
+export_step(Compound(children=[pins, spacers]), OUT / "logic.step")

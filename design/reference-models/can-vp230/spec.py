@@ -18,3 +18,9 @@ EXT = 6.55
 TAIL = 3
 TERM_H = 10
 WIRE_H = 3.65
+# Photo estimates for the four over-mould pins
+POST = 0.64
+SPACER = 2.54
+RISE = 0.28
+BEND_R = 0.8
+PIN_Z = T + SPACER + RISE + BEND_R
