@@ -76,7 +76,8 @@
   "revision": "V1.3 (silkscreen)",
   "fidelity": "approximate",
   "description": "Blue board without installed header. Scaled using assumed 2.54 mm pitch.",
-  "limitations": "Board size, mounting holes, thickness and component placement estimated. Check physical module before fabrication."
+  "limitations": "Board size, mounting holes, thickness and component placement estimated. Check physical module before fabrication.",
+  "product_url": "https://item.taobao.com/item.htm?id=995152421572&skuId=6289225374585"
  },
  {
   "id": "dc-dc-70x39-approx",
@@ -112,7 +113,8 @@
   "revision": "Unconfirmed",
   "description": "For visual reference and layout. Origin at base centre, input at negative X.",
   "fidelity": "approximate",
-  "limitations": "Only closed exterior dimensions annotated. Board layout, holes, sheet thickness and components estimated from images. Verify before fabrication."
+  "limitations": "Only closed exterior dimensions annotated. Board layout, holes, sheet thickness and components estimated from images. Verify before fabrication.",
+  "product_url": "https://item.taobao.com/item.htm?id=1042657713104&skuId=6062653468272"
  },
  {
   "id": "dc-dc-70x39-open-approx",
@@ -148,7 +150,8 @@
   "revision": "Unconfirmed",
   "description": "For visual reference and layout. Origin at base centre, input at negative X.",
   "fidelity": "approximate",
-  "limitations": "Only closed exterior dimensions annotated. Board layout, holes, sheet thickness and components estimated from images. Verify before fabrication."
+  "limitations": "Only closed exterior dimensions annotated. Board layout, holes, sheet thickness and components estimated from images. Verify before fabrication.",
+  "product_url": "https://item.taobao.com/item.htm?id=1042657713104&skuId=6062653468272"
  },
  {
   "id": "driver-57-closed-loop",

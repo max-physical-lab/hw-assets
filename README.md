@@ -38,6 +38,10 @@ Local dev: `export HW_ASSETS_DIR=~/project/max-physical-lab/hw-assets` (or a `pa
 ## Licences
 Many library files are third-party downloads with unrecorded or non-commercial terms (pan-tilt set is likely CC-BY-NC-SA). Repository is public. Check the terms of each entry before reuse or redistribution.
 
+## Product links
+
+Optional `product_url` records the physical product listing. Keep model provenance in `source`. Use `hwparts add ... --product-url 'https://example.org/product?sku=123'` for new entries. Keep item and variant identifiers and remove tracking or account parameters before publishing. Omit the field when no link is needed. Look up the link with `hwparts info library:<id>` or search by SKU with `hwparts find 6289225374585 --json`.
+
 ## Reuse workflow and identity
 
 Search with `hwparts find <name or alias> --json`, inspect candidates with `hwparts info library:<id>`, and resolve the selected ID before creating a new model. A component family or processor name alone does not establish an exact board revision. Entries may include `aliases`, `manufacturer`, `model`, `revision`, `description`, `fidelity`, and `limitations`. Fidelity and limitations describe the represented geometry, not a fit guarantee. Source, license and units remain in every catalog entry. If no compatible entry exists, prefer an appropriately licensed vendor or community model, otherwise make a clearly identified approximation and register it for future reuse. The KiCad 3D libraries and PartCAD provide established references for reusable models and metadata.

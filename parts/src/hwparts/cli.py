@@ -35,7 +35,7 @@ def kv(items: list[str]) -> dict[str, str]:
 def cmd_find(a) -> int:
     q = " ".join(a.query).lower()
     lib = [{"ref": f"library:{e['id']}", "name": e["name"], "format": e["format"], "bbox_mm": e["bbox_mm"],
-            "tags": e["tags"], **{k: e[k] for k in ("aliases", "manufacturer", "model", "revision", "description", "fidelity", "limitations") if k in e}} for e in library.find(q)]
+            "tags": e["tags"], **{k: e[k] for k in ("aliases", "manufacturer", "model", "revision", "description", "fidelity", "limitations", "product_url") if k in e}} for e in library.find(q)]
     parts = [{"ref": f"part:{n}", "doc": (f.__doc__ or "").strip().splitlines()[0]}
              for n, f in PARTS.items() if matches(n, f, q)]
     data = {"library": lib, "parts": parts}
@@ -72,7 +72,7 @@ def cmd_resolve(a) -> int:
 
 def cmd_add(a) -> int:
     e = library.add(Path(a.file), id=a.id, name=a.name, category=a.category, tags=a.tag,
-                    source=a.source, license=a.license)
+                    source=a.source, license=a.license, product_url=a.product_url)
     out(a, e, f"added library:{e['id']} {e['bbox_mm']}")
     return 0
 
@@ -133,6 +133,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--tag", action="append", default=[])
     s.add_argument("--source", required=True)
     s.add_argument("--license", required=True)
+    s.add_argument("--product-url", help="Public product listing URL including variant ID, without tracking parameters")
     s.add_argument("--id")
     s.add_argument("--name")
     s = add("check", cmd_check, "validate library catalog and build every part with defaults")

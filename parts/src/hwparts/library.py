@@ -38,7 +38,7 @@ def find(query: str = "", tags: list[str] | None = None) -> list[dict]:
     words = query.lower().split()
     out = []
     for e in load():
-        hay = " ".join([e["id"], e["name"], e["source"], *e["tags"], *e.get("aliases", []), e.get("description", ""), e.get("manufacturer", ""), e.get("model", ""), e.get("revision", "")]).lower()
+        hay = " ".join([e["id"], e["name"], e["source"], *e["tags"], *e.get("aliases", []), e.get("description", ""), e.get("manufacturer", ""), e.get("model", ""), e.get("revision", ""), e.get("product_url", "")]).lower()
         if all(w in hay for w in words) and all(t in e["tags"] for t in tags or []):
             out.append(e)
     return out
@@ -65,7 +65,8 @@ def measure(file: Path) -> dict:
 
 
 def add(src: Path, *, id: str | None = None, name: str | None = None, category: str, tags: list[str],
-        source: str, license: str, dest_name: str | None = None) -> dict:
+        source: str, license: str, dest_name: str | None = None,
+        product_url: str | None = None) -> dict:
     """Copy a file into library/<category>/ and register it. Dedupes by sha256."""
     r = root()
     src = Path(src)
@@ -90,6 +91,8 @@ def add(src: Path, *, id: str | None = None, name: str | None = None, category: 
         "size_bytes": dest.stat().st_size, "sha256": digest, **measured,
         "source": source, "license": license, "tags": sorted(set(tags)),
     }
+    if product_url:
+        entry["product_url"] = product_url
     cat.append(entry)
     cat.sort(key=lambda e: e["id"])
     catalog_path().write_text(json.dumps(cat, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

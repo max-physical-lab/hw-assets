@@ -88,3 +88,21 @@ def test_add_rejects_collisions_without_modifying_files(tmp_path, monkeypatch):
         library.add(src, id="fresh", **kwargs)
     assert existing.read_text() == "existing content"
     assert cat.read_text() == before
+
+
+def test_product_url_round_trip(tmp_path, monkeypatch, capsys):
+    from hwparts.cli import main
+
+    monkeypatch.setattr(library, "root", lambda: tmp_path)
+    monkeypatch.setattr(library, "measure", lambda _: {"bbox_mm": [1, 2, 3], "solids": 1})
+    src = tmp_path / "board.step"
+    src.write_text("test model")
+    url = "https://example.org/item?id=123&skuId=456"
+    monkeypatch.setattr(sys, "argv", ["hwparts", "add", str(src), "--category", "electronics",
+                                    "--source", "photo", "--license", "test", "--product-url", url])
+    assert main() == 0
+    capsys.readouterr()
+    assert library.get("board")["source"] == "photo"
+    monkeypatch.setattr(sys, "argv", ["hwparts", "find", "456", "--json"])
+    assert main() == 0
+    assert json.loads(capsys.readouterr().out)["library"][0]["product_url"] == url
