@@ -6,6 +6,8 @@ import hashlib
 import json
 import re
 import shutil
+from tempfile import NamedTemporaryFile
+from urllib.parse import parse_qs, urlencode, urlsplit
 from pathlib import Path
 
 from .paths import fetch_lfs, root
@@ -64,10 +66,67 @@ def measure(file: Path) -> dict:
     return {"bbox_mm": [round(s.X, 3), round(s.Y, 3), round(s.Z, 3)], "solids": len(shape.solids())}
 
 
+METADATA = ("aliases", "manufacturer", "model", "revision", "description", "fidelity", "limitations", "product_url")
+
+
+def product_link(url: str) -> str:
+    """Keep the exact Taobao item and optional variant without sharing account parameters."""
+    if not isinstance(url, str):
+        raise ValueError("expected a product URL string")
+    parsed = urlsplit(url.strip())
+    if parsed.scheme not in ("https", "http") or not parsed.hostname or parsed.username is not None:
+        raise ValueError("expected a public HTTP(S) product link")
+    if parsed.hostname.rstrip(".") != "item.taobao.com":
+        return url.strip()
+    query = parse_qs(parsed.query, keep_blank_values=True)
+    keys = ["id"] + (["skuId"] if "skuId" in query else [])
+    for key in keys:
+        if len(query.get(key, [])) != 1 or not re.fullmatch(r"[0-9]+", query[key][0]):
+            raise ValueError(f"missing or invalid Taobao {key}")
+    return "https://item.taobao.com/item.htm?" + urlencode({k: query[k][0] for k in keys})
+
+
+def _save(entries: list[dict]) -> None:
+    target = catalog_path()
+    data = json.dumps(entries, indent=1, ensure_ascii=False) + "\n"
+    with NamedTemporaryFile(dir=target.parent, delete=False) as f:
+        tmp = Path(f.name)
+    try:
+        tmp.write_text(data, encoding="utf-8")
+        tmp.chmod(target.stat().st_mode & 0o777 if target.exists() else 0o644)
+        tmp.replace(target)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def edit(refs: list[str], fields: dict) -> list[dict]:
+    """Update metadata only, checking all referenced entries before writing."""
+    if not fields or fields.keys() - set(METADATA) or not refs:
+        raise ValueError("provide references and at least one supported metadata field")
+    entries = load()
+    by_id = {e["id"]: e for e in entries}
+    selected = [by_id[ref.removeprefix("library:")] for ref in dict.fromkeys(refs)]
+    changes = fields.copy()
+    if changes.get("product_url"):
+        changes["product_url"] = product_link(changes["product_url"])
+    for entry in selected:
+        for key, value in changes.items():
+            if value:
+                entry[key] = value
+            else:
+                entry.pop(key, None)
+    _save(entries)
+    return selected
+
+
 def add(src: Path, *, id: str | None = None, name: str | None = None, category: str, tags: list[str],
         source: str, license: str, dest_name: str | None = None,
-        product_url: str | None = None) -> dict:
+        product_url: str | None = None, **metadata) -> dict:
     """Copy a file into library/<category>/ and register it. Dedupes by sha256."""
+    if metadata.keys() - set(METADATA):
+        raise ValueError("unsupported metadata field")
+    if product_url:
+        metadata["product_url"] = product_link(product_url)
     r = root()
     src = Path(src)
     digest = sha256(src)
@@ -84,16 +143,22 @@ def add(src: Path, *, id: str | None = None, name: str | None = None, category: 
         raise ValueError(f"destination already exists: {dest}")
     measured = measure(src)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(src, dest)
     entry = {
         "id": entry_id, "name": name or src.stem, "format": fmt,
         "file": str(dest.relative_to(r / "library")), "units": "mm",
-        "size_bytes": dest.stat().st_size, "sha256": digest, **measured,
+        "size_bytes": src.stat().st_size, "sha256": digest, **measured,
         "source": source, "license": license, "tags": sorted(set(tags)),
     }
-    if product_url:
-        entry["product_url"] = product_url
+    entry.update({k: v for k, v in metadata.items() if v})
     cat.append(entry)
     cat.sort(key=lambda e: e["id"])
-    catalog_path().write_text(json.dumps(cat, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    with dest.open("xb") as output:
+        try:
+            with src.open("rb") as source_file:
+                shutil.copyfileobj(source_file, output)
+            output.flush()
+            _save(cat)
+        except BaseException:
+            dest.unlink(missing_ok=True)
+            raise
     return entry

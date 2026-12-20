@@ -33,13 +33,20 @@ def root() -> Path:
     return clone
 
 
+def _materialised(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    with path.open("rb") as stream:
+        return not stream.read(40).startswith(b"version https://git-lfs")
+
+
 def fetch_lfs(path: Path) -> Path:
     """Make sure an LFS-tracked file is materialised (no-op if it already is)."""
-    if path.is_file() and not path.read_bytes()[:40].startswith(b"version https://git-lfs"):
+    if _materialised(path):
         return path
     r = root()
     subprocess.run(["git", "lfs", "pull", f"--include={path.relative_to(r)}"], cwd=r, check=True,
                    stdout=subprocess.DEVNULL)
-    if path.read_bytes()[:40].startswith(b"version https://git-lfs"):
+    if not _materialised(path):
         raise RuntimeError(f"LFS content for {path} could not be fetched (git lfs / repo access?)")
     return path

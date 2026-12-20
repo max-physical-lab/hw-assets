@@ -9,3 +9,15 @@ Editable generators, checks and previews for the catalogued board and enclosure 
 - [bmi270-v13](bmi270-v13/) generates `library:bmi270-v13-approx` from a photograph scaled with a presumed 2.54 mm pitch. The loose `library:pinheader-1x10-vertical` is the original KiCad STEP by kicad StepUp (2017), [CC BY-SA 4.0 with KiCad exception](../../library/licenses/KiCad-packages3D-LICENSE.md).
 
 See each model's README and catalog entry for estimated dimensions and unconfirmed identification. Run the export command in the model folder to regenerate. Generated files stay local until explicitly updated in the catalog.
+
+## 檢查新模型
+
+在 hw-assets 根目錄送一次任務。沿用同層 cad-sim-validation 的 `lab cad` 執行 Makefile，成功才跑模型的 `snapshots.sh`。可設定 LAB 指向另一個 lab 執行檔。
+
+```sh
+jobdesk run --why "Check model and views" -- design/reference-models/review.sh design/reference-models/mini-4r7
+```
+
+- 適用於 mini-4r7、bmi270-v13、dc-dc-70x39。舊有 pcb-66x41 與 limyee-q10 仍按各自 README 重建。
+- 新模型提供 `Makefile cad`、`snapshots.sh`、尺寸依據與驗證說明。產物放在 `out/`。板底在 Z=0 且 Z=0.6 mm 穿過板材的電路板可共用 `sh ../board-views.sh`，輸入為 `out/<目錄名>.step`。其他剖切位置請按模型另選。
+- 看過外觀和剖面才登錄。庫內 STEP 是交付基準，建置和預覽均不會覆寫它。已有模型直接走 [bundle](../../README.md#從查找到交付)，不需要另寫轉檔程式。

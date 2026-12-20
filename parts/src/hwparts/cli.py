@@ -5,10 +5,10 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import subprocess
 from pathlib import Path
 
 from . import PARTS, core, library, refs as res
-from .paths import root
 from .selection import ELECTRONICS, FASTENERS, matches, options
 
 
@@ -35,7 +35,7 @@ def kv(items: list[str]) -> dict[str, str]:
 def cmd_find(a) -> int:
     q = " ".join(a.query).lower()
     lib = [{"ref": f"library:{e['id']}", "name": e["name"], "format": e["format"], "bbox_mm": e["bbox_mm"],
-            "tags": e["tags"], **{k: e[k] for k in ("aliases", "manufacturer", "model", "revision", "description", "fidelity", "limitations", "product_url") if k in e}} for e in library.find(q)]
+            "tags": e["tags"], **{k: e[k] for k in library.METADATA if k in e}} for e in library.find(q)]
     parts = [{"ref": f"part:{n}", "doc": (f.__doc__ or "").strip().splitlines()[0]}
              for n, f in PARTS.items() if matches(n, f, q)]
     data = {"library": lib, "parts": parts}
@@ -70,18 +70,41 @@ def cmd_resolve(a) -> int:
     return 0
 
 
+def _metadata(a):
+    return {k: getattr(a, k) for k in library.METADATA if getattr(a, k) is not None}
+
+
+def cmd_edit(a) -> int:
+    entries = library.edit(a.refs, _metadata(a))
+    out(a, entries, "updated " + ", ".join(e["id"] for e in entries))
+    return 0
+
+
+def cmd_bundle(a) -> int:
+    from .bundle import bundle
+    entries = bundle(a.refs, Path(a.out))
+    out(a, {"archive": a.out, "entries": entries}, f"{len(entries)} models -> {a.out}")
+    return 0
+
+
 def cmd_add(a) -> int:
     e = library.add(Path(a.file), id=a.id, name=a.name, category=a.category, tags=a.tag,
-                    source=a.source, license=a.license, product_url=a.product_url)
+                    source=a.source, license=a.license, **_metadata(a))
     out(a, e, f"added library:{e['id']} {e['bbox_mm']}")
     return 0
 
 
 def cmd_check(a) -> int:
     """Library integrity (files, sha256, unique ids/hashes) + every part builds with defaults."""
-    problems, r = [], root()
+    problems, r = [], library.root()
     cat = library.load()
     for e in cat:
+        if "product_url" in e:
+            try:
+                if library.product_link(e["product_url"]) != e["product_url"]:
+                    problems.append(f"{e['id']}: use canonical product_url")
+            except ValueError as exc:
+                problems.append(f"{e['id']}: {exc}")
         f = r / "library" / e["file"]
         if not f.is_file():
             problems.append(f"{e['id']}: missing {e['file']}")
@@ -133,15 +156,25 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--tag", action="append", default=[])
     s.add_argument("--source", required=True)
     s.add_argument("--license", required=True)
-    s.add_argument("--product-url", help="Public product listing URL including variant ID, without tracking parameters")
     s.add_argument("--id")
     s.add_argument("--name")
+    edit = add("edit", cmd_edit, "change metadata on one or more library entries")
+    edit.add_argument("refs", nargs="+")
+    for parser in (s, edit):
+        parser.add_argument("--alias", dest="aliases", action="append", help="repeat to set the alias list")
+        parser.add_argument("--product-url", help="public listing URL, empty to clear. Taobao keeps id and skuId")
+        for field in library.METADATA:
+            if field not in ("aliases", "product_url"):
+                parser.add_argument("--" + field)
+    s = add("bundle", cmd_bundle, "pack local STEP, GLB, PNG and metadata for library references")
+    s.add_argument("refs", nargs="+")
+    s.add_argument("--out", required=True, help="destination .zip")
     s = add("check", cmd_check, "validate library catalog and build every part with defaults")
     s.add_argument("--deep", action="store_true", help="re-hash every library file (needs LFS content)")
     a = p.parse_args(argv)
     try:
         return a.fn(a)
-    except (ValueError, KeyError, RuntimeError) as e:
+    except (ValueError, KeyError, RuntimeError, OSError, subprocess.CalledProcessError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
 

@@ -3,7 +3,7 @@
 Single shared copy of reference models + parametric parts for all max-physical-lab hardware repos (sibling of `hw-console`). Public repository; LFS for binaries. Third-party entries retain their own license and source metadata.
 
 ```
-library/   75 catalogued STEP/STL models + catalog.json (id, name, format, bbox_mm, sha256, source, license, tags)
+library/   catalogued STEP/STL models + catalog.json (id, name, format, bbox_mm, sha256, source, license, tags)
 parts/     uv package `hwparts`: screw nut washer heatset resistor capacitor ic bearing standoff gear_pair -> STEP+STL+JSON spec
 parts/golden/  committed reference outputs (tests regenerate and compare)
 ```
@@ -38,9 +38,36 @@ Local dev: `export HW_ASSETS_DIR=~/project/max-physical-lab/hw-assets` (or a `pa
 ## Licences
 Many library files are third-party downloads with unrecorded or non-commercial terms (pan-tilt set is likely CC-BY-NC-SA). Repository is public. Check the terms of each entry before reuse or redistribution.
 
-## Product links
+## 從查找到交付
 
-Optional `product_url` records the physical product listing. Keep model provenance in `source`. Use `hwparts add ... --product-url 'https://example.org/product?sku=123'` for new entries. Keep item and variant identifiers and remove tracking or account parameters before publishing. Omit the field when no link is needed. Look up the link with `hwparts info library:<id>` or search by SKU with `hwparts find 6289225374585 --json`.
+在 `parts/` 執行。先用型號、尺寸、別名或商品編號查庫。找到可用的版本，直接用 `resolve` 取得原檔，或用 `bundle` 交付多件。兩者都沿用既有 STEP，無須重跑建模。
+
+```sh
+uv run hwparts find 6289225374585 --json
+uv run hwparts info library:bmi270-v13-approx
+uv run hwparts resolve library:bmi270-v13-approx
+jobdesk run --why "Package boards" -- uv run hwparts bundle \
+  library:bmi270-v13-approx library:pinheader-1x10-vertical library:mini-4r7-approx \
+  --out ../out/boards.zip
+```
+
+`bundle` 使用本機 cadgen，核對每份 STEP 的 SHA-256，依該檔案產生 GLB 和 PNG。壓縮檔內的 `catalog.json` 含檔名、來源、授權、尺寸、限制及已記錄的產品連結。重複引用只收一次。失敗保留原 ZIP，成功才取代指定檔。這是本機交付工具，對外分享前須核對每件模型的授權。剖面和實體驗收仍由[模型檢查流程](design/reference-models/README.md)負責。
+
+### 新增或補資料
+
+`source` 記模型依據，`product_url` 是選填的實體商品網址。淘寶 item.taobao.com 只保留 id 與可選的 skuId。其他網站請先移除帳戶和追蹤參數。單一寫入者統一入庫，先核對所有產品變體。以下範例會寫入目前使用的 catalog，請在正確的 checkout 執行。
+
+```sh
+jobdesk run --why "Register STEP" -- uv run hwparts add model.step \
+  --category electronics --id example-board --tag pcb --alias 範例板 \
+  --source "User drawing" --license "Project-generated model; license not specified" \
+  --revision V1 --fidelity approximate --limitations "Hole positions estimated"
+uv run hwparts edit library:dc-dc-70x39-approx library:dc-dc-70x39-open-approx \
+  --product-url 'https://item.taobao.com/item.htm?id=1042657713104&skuId=6062653468272'
+jobdesk run --why "Check catalog" -- uv run hwparts check --deep
+```
+
+`add` 和 `edit` 共用別名、廠商、型號、版本、描述、精度、限制及產品網址。批次編輯只變更指定欄位。多次傳入 `--alias` 會整組替換別名。傳入 `--product-url ''` 清除網址。編號不存在或連結不合法時整批不寫入。
 
 ## Reuse workflow and identity
 
