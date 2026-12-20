@@ -769,6 +769,36 @@
   "limitations": "4R7 is the inductor marking. Board model and ratings unconfirmed. Some hole positions, packages and solder details estimated."
  },
  {
+  "id": "mos-trigger-33x16-approx",
+  "name": "Dual MOSFET PWM trigger board 33 x 16 mm",
+  "format": "STEP",
+  "file": "electronics/mos-trigger-33x16.step",
+  "units": "mm",
+  "size_bytes": 7470970,
+  "sha256": "21e7d6b40432971d10f02e9c2e5ed1e465445f07bcd4d0dd17b46676702fb24f",
+  "bbox_mm": [
+   33.0,
+   16.0,
+   13.0
+  ],
+  "solids": 133,
+  "source": "User-supplied Taobao product listing and photos. Generated from design/reference-models/mos-trigger-33x16/",
+  "license": "Project-generated board model; KiCad TO-252-2 CC-BY-SA-4.0 with KiCad exception. See library/licenses/KiCad-packages3D-LICENSE.md.",
+  "tags": [
+   "MOSFET",
+   "PCB",
+   "PWM"
+  ],
+  "aliases": [
+   "MOS觸發板",
+   "雙MOS開關板"
+  ],
+  "description": "Dual MOSFET switch board with outward-facing screw terminals and unpopulated signal holes. PCB outline 33 x 16 mm.",
+  "fidelity": "approximate",
+  "limitations": "Only PCB length and width annotated. Height, holes, component geometry and terminal details estimated from photos. Model identity and physical fit unverified. KiCad TO-252-2 body trimmed at leads in assembly.",
+  "product_url": "https://item.taobao.com/item.htm?id=975558814994&skuId=6095996219641"
+ },
+ {
   "id": "motor-57hsc45",
   "name": "57HSC45 57mm stepper motor",
   "format": "STEP",
@@ -1957,6 +1987,33 @@
   "model": "STM32G474 user identified, board variant unknown",
   "fidelity": "approximate",
   "limitations": "Exact board variant unconfirmed. Hole diameters, thickness and some positions are estimated from a dimensioned top view."
+ },
+ {
+  "id": "to-252-2",
+  "name": "TO-252-2 DPAK package",
+  "format": "STEP",
+  "file": "electronics/to-252-2.step",
+  "units": "mm",
+  "size_bytes": 121428,
+  "sha256": "3eb4c99603a4fe837c2fe9308bc174769ded87a785a0df48d2dc441432ee8b4c",
+  "bbox_mm": [
+   9.9,
+   6.5,
+   2.32
+  ],
+  "solids": 5,
+  "source": "Copyright (C) 2023 Ray Benitez. Unmodified STEP from https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/master/Package_TO_SOT_SMD.3dshapes/TO-252-2.step",
+  "license": "CC-BY-SA-4.0 with KiCad exception. See library/licenses/KiCad-packages3D-LICENSE.md and embedded notice.",
+  "tags": [
+   "MOSFET",
+   "kicad"
+  ],
+  "aliases": [
+   "DPAK",
+   "TO-252"
+  ],
+  "fidelity": "reference",
+  "limitations": "Unmodified KiCad visual package. Lead solids overlap the molded body by approximately 0.291 mm3 per outer lead; trim for interference-sensitive assemblies."
  },
  {
   "id": "xl4005-buck-module",

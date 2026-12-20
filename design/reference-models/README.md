@@ -11,6 +11,7 @@ Editable generators, checks and previews for the catalogued board and enclosure 
 - [ms-1000](ms-1000/) generates `library:ms-1000-approx`. The 238 × 125 × 65 mm enclosure includes its mounting tabs on a 230 × 111 mm pattern.
 - [ms-500-600](ms-500-600/) generates `library:ms-500-600-approx` with mounting ears on a 150 × 132 mm pattern and `library:ms-500-600-bare-approx` for the 215 × 115 × 50 mm body alone. Both share a datum. The terminal order differs from MS-1000.
 - [sii-1000-60](sii-1000-60/) generates `library:sii-1000-60-approx` for the 239 × 130 × 65 mm adjustable supply. The underside mounting pattern is unknown.
+- [mos-trigger-33x16](mos-trigger-33x16/) generates `library:mos-trigger-33x16-approx` for the dual MOSFET PWM board. The PCB is 33 × 16 mm.
 
 See each model's README and catalog entry for estimated dimensions and unconfirmed identification. Run the export command in the model folder to regenerate. Generated files stay local until explicitly updated in the catalog.
 

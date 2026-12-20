@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.21",
+  "status": "error",
+  "error": "Traceback (most recent call last):\n  File \"/Users/chenliangyu/.local/share/uv/tools/cad-khana/lib/python3.13/site-packages/cad_khana/cli.py\", line 179, in _run_script\n    _exec_script(script)\n    ~~~~~~~~~~~~^^^^^^^^\n  File \"/Users/chenliangyu/.local/share/uv/tools/cad-khana/lib/python3.13/site-packages/cad_khana/cli.py\", line 150, in _exec_script\n    runpy.run_path(str(script), run_name=\"__main__\")\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 287, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"export.py\", line 32, in <module>\n    assert not hit or hit.volume < 1e-6, (n, m, hit.volume, ab, bb)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Q1_package', 'Q1_leads', 0.2909663324578025, bbox: -3.0600000000003877 <= x <= 3.160000000000355, -7.350000000000037 <= y <= -0.8499999999994678, 1.6199999999999386 <= z <= 3.9200000000000252, bbox: -5.74 <= x <= -2.187701336216, -6.875 <= y <= -5.885, 1.5999999999999999 <= z <= 3.03988764291)\n",
+  "hint": null,
+  "selection": null,
+  "skipped_counts": {
+    "absent_part": 0,
+    "absent_joint": 0,
+    "out_of_phase": 0
+  },
+  "motions": [],
+  "parts": {},
+  "interferences": [],
+  "assertions": [],
+  "warnings": []
+}
