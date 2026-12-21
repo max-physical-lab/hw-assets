@@ -13,7 +13,7 @@ def test_catalog_integrity():
     assert len(cat) > 50
     assert len({e["id"] for e in cat}) == len(cat) and len({e["sha256"] for e in cat}) == len(cat)
     for e in cat:
-        assert (root() / "library" / e["file"]).is_file(), e["id"]
+        assert library.path(e["id"]).is_file(), e["id"]
         assert e["license"] and e["source"] and e["units"] == "mm" and len(e["sha256"]) == 64
 
 
@@ -131,3 +131,22 @@ from hwparts import PARTS
 assert {"screw", "standoff", "bearing", "gear_pair", "ic"} <= PARTS.keys()
 """
     subprocess.run([sys.executable, "-c", code], check=True)
+
+
+def test_private_catalog_is_read_without_changing_public_catalog(tmp_path, monkeypatch):
+    public, private = tmp_path / "public", tmp_path / "private"
+    for base, key in ((public, "public-part"), (private, "private-part")):
+        directory = base / "library"
+        directory.mkdir(parents=True)
+        (directory / "model.step").write_text(key)
+        (directory / "catalog.json").write_text(json.dumps([
+            {"id": key, "name": key, "file": "model.step", "source": "test", "tags": []}
+        ]))
+    monkeypatch.setattr(library, "root", lambda: public)
+    monkeypatch.setenv("HW_ASSETS_PRIVATE_DIR", str(private))
+    assert [e["id"] for e in library.find("part")] == ["public-part", "private-part"]
+    assert library.path("public-part").read_text() == "public-part"
+    assert library.path("private-part").read_text() == "private-part"
+    (private / "library/catalog.json").write_text((public / "library/catalog.json").read_text())
+    with pytest.raises(ValueError, match="duplicate library IDs"):
+        library.load()

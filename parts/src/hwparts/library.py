@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 from tempfile import NamedTemporaryFile
@@ -19,8 +20,24 @@ def catalog_path() -> Path:
     return root() / "library" / "catalog.json"
 
 
-def load() -> list[dict]:
+def _public_load() -> list[dict]:
     return json.loads(catalog_path().read_text(encoding="utf-8"))
+
+
+def private_root() -> Path:
+    return Path(os.environ.get("HW_ASSETS_PRIVATE_DIR", Path.home() / ".local/share/hw-assets-private")).expanduser()
+
+
+def _private_load() -> list[dict]:
+    path = private_root() / "library/catalog.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+
+def load() -> list[dict]:
+    public, private = _public_load(), _private_load()
+    if {e["id"] for e in public} & {e["id"] for e in private}:
+        raise ValueError("duplicate library IDs in public and private catalogs")
+    return public + private
 
 
 def sha256(path: Path) -> str:
@@ -54,7 +71,13 @@ def get(entry_id: str) -> dict:
 
 
 def path(entry_id: str) -> Path:
-    return fetch_lfs(root() / "library" / get(entry_id)["file"])
+    entry = get(entry_id)
+    if any(e["id"] == entry_id for e in _private_load()):
+        file = private_root() / "library" / entry["file"]
+        if not file.is_file():
+            raise FileNotFoundError(file)
+        return file
+    return fetch_lfs(root() / "library" / entry["file"])
 
 
 def measure(file: Path) -> dict:
@@ -103,7 +126,7 @@ def edit(refs: list[str], fields: dict) -> list[dict]:
     """Update metadata only, checking all referenced entries before writing."""
     if not fields or fields.keys() - set(METADATA) or not refs:
         raise ValueError("provide references and at least one supported metadata field")
-    entries = load()
+    entries = _public_load()
     by_id = {e["id"]: e for e in entries}
     selected = [by_id[ref.removeprefix("library:")] for ref in dict.fromkeys(refs)]
     changes = fields.copy()
@@ -130,7 +153,11 @@ def add(src: Path, *, id: str | None = None, name: str | None = None, category: 
     r = root()
     src = Path(src)
     digest = sha256(src)
-    cat = load() if catalog_path().exists() else []
+    cat = _public_load() if catalog_path().exists() else []
+    if root().resolve() != private_root().resolve():
+        private = _private_load()
+        if any(e["id"] == (id or slug(src.stem)) or e["sha256"] == digest for e in private):
+            raise ValueError("ID or SHA-256 already exists in private catalog")
     for e in cat:
         if e["sha256"] == digest:
             raise ValueError(f"duplicate of existing entry {e['id']!r}")
