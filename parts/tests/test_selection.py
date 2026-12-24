@@ -1,5 +1,10 @@
 import json
+import os
+import subprocess
+import sys
+from pathlib import Path
 
+import build123d
 import pytest
 
 from hwparts import core, refs
@@ -48,3 +53,73 @@ def test_find_limit_preserves_total_and_default(capsys):
     assert limited["total"] == n + len(all_matches["parts"])
     assert limited["parts"] == all_matches["parts"][:1]
     assert main(["find", "--limit", "0"]) == 2
+
+
+def complete(file):
+    data = Path(file).read_bytes()
+    if Path(file).suffix == ".stl":
+        return len(data) == 84 + 50 * int.from_bytes(data[80:84], "little")
+    return data.rstrip().endswith(b"END-ISO-10303-21;")
+
+
+exports = pytest.mark.parametrize("ref,exporter", [
+    ("part:washer", "export_step"), ("part:washer?_fmt=stl", "export_stl"),
+    ("library:bearing-608zz-vendor?_fmt=stl", "export_stl")])
+
+
+def halfway(monkeypatch, exporter, then):
+    """Let the export write half of its file, then call `then`, then finish."""
+    export = getattr(build123d, exporter)
+
+    def halting(shape, file):
+        export(shape, file)
+        whole = Path(file).read_bytes()
+        Path(file).write_bytes(whole[:len(whole) // 2])
+        then()
+        Path(file).write_bytes(whole)
+        return True
+
+    for module in (build123d, core):
+        monkeypatch.setattr(module, exporter, halting)
+
+
+@exports
+def test_interrupted_export_is_not_served(ref, exporter, tmp_path, monkeypatch):
+    def interrupt():
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(refs, "CACHE", tmp_path)
+    with monkeypatch.context() as patch:
+        halfway(patch, exporter, interrupt)
+        with pytest.raises(KeyboardInterrupt):
+            refs.resolve(ref)
+    assert complete(refs.resolve(ref))
+
+
+@exports
+def test_two_processes_building_one_file_both_get_it_whole(ref, exporter, tmp_path, monkeypatch):
+    served = []
+
+    def other_process():
+        run = subprocess.run([sys.executable, "-m", "hwparts.cli", "resolve", ref], capture_output=True, text=True,
+                             check=True, env={**os.environ, "HW_ASSETS_CACHE": str(tmp_path)})
+        served.append((run.stdout.strip(), complete(run.stdout.strip())))
+
+    monkeypatch.setattr(refs, "CACHE", tmp_path)
+    halfway(monkeypatch, exporter, other_process)
+    mine = refs.resolve(ref)
+    assert served == [(str(mine), True)] and complete(mine)
+    assert not [p for p in tmp_path.rglob("*") if p.name.startswith("tmp")]
+
+
+def test_export_that_reports_failure_is_not_served(tmp_path, monkeypatch):
+    def failing(shape, file):
+        Path(file).write_bytes(b"part of a mesh")
+        return False
+
+    monkeypatch.setattr(refs, "CACHE", tmp_path)
+    monkeypatch.setattr(core, "export_stl", failing)
+    for ref in ("part:washer?_fmt=stl", "library:bearing-608zz-vendor?_fmt=stl"):
+        with pytest.raises(RuntimeError, match="could not be written"):
+            refs.resolve(ref)
+    assert not list(tmp_path.rglob("*.stl"))

@@ -34,9 +34,10 @@ def resolve(ref: str, fmt: str | None = None) -> Path:
             return src
         out = CACHE / "converted" / f"{library.get(name)['sha256'][:16]}-{fingerprint()[:16]}.{fmt}"
         if not out.exists():
-            from build123d import export_stl, import_step
+            from build123d import import_step
+            from . import core
             writable(out.parent)
-            export_stl(import_step(str(src)), str(out))
+            core.export(import_step(str(src)), out, "stl")
         return out
     fmt = fmt or "step"
     from . import core, fastener

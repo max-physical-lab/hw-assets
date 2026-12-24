@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+from collections.abc import Iterator
+from contextlib import contextmanager
 from hashlib import sha256
 from importlib.metadata import distribution
 from pathlib import Path
@@ -38,6 +40,15 @@ def writable(folder: Path) -> Path:
     except OSError as e:
         raise RuntimeError(f"the cache cannot be written: {e}; set HW_ASSETS_CACHE to a folder that can be") from e
     return folder
+
+
+@contextmanager
+def staged(out: Path) -> Iterator[Path]:
+    """A path beside `out` to write to; the file takes the name `out` only once the block has finished."""
+    with TemporaryDirectory(dir=out.parent) as folder:
+        tmp = Path(folder) / out.name
+        yield tmp
+        tmp.replace(out)
 
 
 def fingerprint() -> str:

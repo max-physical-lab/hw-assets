@@ -17,7 +17,7 @@ from typing import Any, Callable, get_type_hints
 
 from build123d import export_step, export_stl
 
-from .paths import fingerprint
+from .paths import fingerprint, staged
 
 # Taken while the generators load, so a later edit of their files cannot label geometry this process still builds the old way.
 FINGERPRINT = fingerprint()
@@ -127,6 +127,13 @@ def cache_key(name: str, params: dict[str, Any]) -> str:
     return f"{name}-{hashlib.sha1(blob.encode()).hexdigest()[:10]}"
 
 
+def export(shape: Any, out: Path, fmt: str) -> None:
+    """Write `shape` to `out` as STEP or STL; `out` appears complete or not at all."""
+    with staged(out) as tmp:
+        if not (export_step if fmt == "step" else export_stl)(shape, str(tmp)):
+            raise RuntimeError(f"{out} could not be written")
+
+
 def write(r: Result, out_dir: Path, stem: str | None = None, formats: tuple[str, ...] = ("step", "stl")) -> dict[str, str]:
     """Export STEP/STL (+extras) and the JSON spec; returns {kind: path}."""
     if not r.ok:
@@ -138,11 +145,12 @@ def write(r: Result, out_dir: Path, stem: str | None = None, formats: tuple[str,
     for suffix, shape in [("", r.built.shape), *[(f"_{k}", v) for k, v in r.built.extras.items()]]:
         for fmt in formats:
             p = out_dir / f"{stem}{suffix}.{fmt}"
-            (export_step if fmt == "step" else export_stl)(shape, str(p))
+            export(shape, p, fmt)
             files[f"{fmt}{suffix}"] = str(p)
     r.spec["files"] = {k: Path(v).name for k, v in files.items()}
     jp = out_dir / f"{stem}.json"
-    jp.write_text(json.dumps(r.spec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    with staged(jp) as tmp:
+        tmp.write_text(json.dumps(r.spec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     files["json"] = str(jp)
     return files
 
