@@ -17,6 +17,10 @@ from typing import Any, Callable, get_type_hints
 
 from build123d import export_step, export_stl
 
+from .paths import fingerprint
+
+# Taken while the generators load, so a later edit of their files cannot label geometry this process still builds the old way.
+FINGERPRINT = fingerprint()
 PARTS: dict[str, Callable[..., "Built"]] = {}
 
 
@@ -118,7 +122,7 @@ def cache_key(name: str, params: dict[str, Any]) -> str:
     for key, hint in get_type_hints(PARTS[name]).items():
         if hint is float and key in bound.arguments:
             bound.arguments[key] = float(bound.arguments[key])
-    blob = json.dumps([name, bound.arguments, version("hwparts"), version("build123d")],
+    blob = json.dumps([name, bound.arguments, version("hwparts"), FINGERPRINT],
                       sort_keys=True, default=str)
     return f"{name}-{hashlib.sha1(blob.encode()).hexdigest()[:10]}"
 

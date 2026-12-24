@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 from hashlib import sha256
+from importlib.metadata import version
 from pathlib import Path
 
 import pytest
@@ -264,3 +265,39 @@ def test_changed_file_is_refused_with_the_command_that_restores_it(clone):
     assert Path(resolve().stdout.strip()).read_text() == "second"
     file.unlink()
     assert Path(resolve().stdout.strip()).read_text() == "second"
+
+
+def edit_generator(site):
+    file = site / "hwparts/fastener.py"
+    file.write_text(file.read_text() + "\n\n@part\ndef washer(size: str = 'M3', kind: str = 'plain') -> Built:\n"
+                    "    from build123d import Box\n    return Built(Box(1, 2, 3))\n")
+
+
+def edit_import(site):
+    file = site / "hwparts/core.py"
+    file.write_text(file.read_text() + "\n")
+
+
+def move_dependency(site):
+    info = site / "py_gearworks-0.0.18.dist-info"
+    info.mkdir()
+    (info / "METADATA").write_text(f"Metadata-Version: 2.1\nName: py_gearworks\nVersion: {version('py_gearworks')}\n")
+    (info / "direct_url.json").write_text(json.dumps({"url": URL, "vcs_info": {"vcs": "git", "commit_id": "f" * 40}}))
+
+
+@pytest.mark.parametrize("change", [edit_generator, edit_import, move_dependency])
+@pytest.mark.parametrize("ref", ["part:washer", "library:bearing-608zz-vendor?_fmt=stl"])
+def test_same_version_of_different_code_does_not_share_a_cached_file(installed, commits, change, ref):
+    def resolve(site):
+        found = hwparts("resolve", ref, HW_ASSETS_DIR=SOURCE.parents[2], **site)
+        assert found.returncode == 0, found.stderr
+        return Path(found.stdout.strip())
+
+    old, same, new = map(installed, [*commits, "f" * 40])
+    change(new["PYTHONPATH"])
+    before = resolve(old)
+    assert resolve(same) == before  # another commit of the same code
+    after = resolve(new)
+    assert after != before and resolve(old) == before
+    if change is edit_generator and ref == "part:washer":
+        assert json.loads(after.with_suffix(".json").read_text())["bbox_mm"] == [1, 2, 3]

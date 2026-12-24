@@ -2,8 +2,10 @@
 
 Optional reserved key `_fmt` (step|stl) picks the output format:
     library:rpi4-model-b            -> the catalogued STEP (LFS-fetched on demand)
-    library:rpi4-model-b?_fmt=stl   -> STEP converted to STL, cached by sha256
-    part:screw?size=M3&length=10    -> generated STEP, cached by (part, params, hwparts version)
+    library:rpi4-model-b?_fmt=stl   -> STEP converted to STL, cached by (sha256, code)
+    part:screw?size=M3&length=10    -> generated STEP, cached by (part, params, code)
+
+`code` is `paths.fingerprint()`: the hwparts source and the CAD packages it runs on.
 """
 
 from __future__ import annotations
@@ -12,7 +14,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl
 
 from . import library
-from .paths import CACHE, writable
+from .paths import CACHE, fingerprint, writable
 
 
 def parse(ref: str) -> tuple[str, str, dict[str, str]]:
@@ -30,7 +32,7 @@ def resolve(ref: str, fmt: str | None = None) -> Path:
         src = library.path(name)
         if fmt in (None, library.get(name)["format"].lower()):
             return src
-        out = CACHE / "converted" / f"{library.get(name)['sha256'][:16]}.{fmt}"
+        out = CACHE / "converted" / f"{library.get(name)['sha256'][:16]}-{fingerprint()[:16]}.{fmt}"
         if not out.exists():
             from build123d import export_stl, import_step
             writable(out.parent)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+from hashlib import sha256
 from importlib.metadata import distribution
 from pathlib import Path
 from tempfile import TemporaryDirectory, TemporaryFile
@@ -37,6 +38,16 @@ def writable(folder: Path) -> Path:
     except OSError as e:
         raise RuntimeError(f"the cache cannot be written: {e}; set HW_ASSETS_CACHE to a folder that can be") from e
     return folder
+
+
+def fingerprint() -> str:
+    """Hash of what shapes a cached file besides the request: this package's code and the CAD packages it runs on."""
+    package = Path(__file__).parent
+    code = [[str(p.relative_to(package)), sha256(p.read_bytes()).hexdigest()] for p in sorted(package.rglob("*.py"))]
+    cad = [distribution(name) for name in ("build123d", "cadquery-ocp-novtk", "bd-warehouse", "py-gearworks")]
+    # A package installed from git can change its commit and keep its version; direct_url.json names the commit.
+    inputs = [code, [[d.name, d.version, d.read_text("direct_url.json")] for d in cad]]
+    return sha256(json.dumps(inputs).encode()).hexdigest()
 
 
 def root() -> Path:
