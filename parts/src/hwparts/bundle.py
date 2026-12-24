@@ -86,8 +86,6 @@ def bundle(refs: list[str], dest: Path) -> list[dict]:
                 key = entry["id"]
                 step = tmp / f"{key}.step"
                 shutil.copyfile(library.path(key), step)
-                if library.sha256(step) != entry["sha256"]:
-                    raise ValueError(f"{key}: sha256 mismatch")
                 glb, png = step.with_suffix(".glb"), step.with_suffix(".png")
                 _convert(step, glb, png)
                 for file in (step, glb, png):

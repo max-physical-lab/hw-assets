@@ -1,6 +1,8 @@
 import json
+import shutil
 import subprocess
 import sys
+from hashlib import sha256
 
 import pytest
 
@@ -133,20 +135,45 @@ assert {"screw", "standoff", "bearing", "gear_pair", "ic"} <= PARTS.keys()
     subprocess.run([sys.executable, "-c", code], check=True)
 
 
-def test_private_catalog_is_read_without_changing_public_catalog(tmp_path, monkeypatch):
+@pytest.fixture
+def two_catalogs(tmp_path, monkeypatch):
     public, private = tmp_path / "public", tmp_path / "private"
     for base, key in ((public, "public-part"), (private, "private-part")):
         directory = base / "library"
         directory.mkdir(parents=True)
-        (directory / "model.step").write_text(key)
+        (directory / f"{key}.step").write_text(key)
         (directory / "catalog.json").write_text(json.dumps([
-            {"id": key, "name": key, "file": "model.step", "source": "test", "tags": []}
+            {"id": key, "name": key, "file": f"{key}.step", "source": "test", "tags": [],
+             "sha256": sha256(key.encode()).hexdigest()}
         ]))
     monkeypatch.setattr(library, "root", lambda: public)
     monkeypatch.setenv("HW_ASSETS_PRIVATE_DIR", str(private))
+    return public, private
+
+
+def test_private_catalog_is_read_without_changing_public_catalog(two_catalogs):
+    public, private = two_catalogs
     assert [e["id"] for e in library.find("part")] == ["public-part", "private-part"]
     assert library.path("public-part").read_text() == "public-part"
     assert library.path("private-part").read_text() == "private-part"
     (private / "library/catalog.json").write_text((public / "library/catalog.json").read_text())
     with pytest.raises(ValueError, match="duplicate library IDs"):
         library.load()
+
+
+@pytest.mark.parametrize("query", ["", "?_fmt=stl"])
+def test_changed_model_is_neither_returned_nor_converted(query, tmp_path, monkeypatch):
+    source = library.path("bearing-608zz-vendor")
+    monkeypatch.setattr(library, "root", lambda: tmp_path)
+    monkeypatch.setattr(resolve, "CACHE", tmp_path / "cache")
+    monkeypatch.setenv("HW_ASSETS_PRIVATE_DIR", str(tmp_path / "private"))
+    (tmp_path / "library").mkdir()
+    model = tmp_path / "library/model.step"
+    model.write_bytes(source.read_bytes() + b"\n")
+    (tmp_path / "library/catalog.json").write_text(json.dumps(
+        [{"id": "model", "file": model.name, "format": "STEP", "sha256": library.sha256(source)}]))
+    with pytest.raises(ValueError, match="put the original file back"):
+        resolve.resolve("library:model" + query)
+    assert not (tmp_path / "cache").exists()
+    shutil.copy(source, model)
+    assert resolve.resolve("library:model" + query).is_file()

@@ -2,6 +2,7 @@
 
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -203,3 +204,17 @@ def test_private_entry_does_not_claim_the_public_commit(clone, tmp_path):
          "sha256": sha256(b"own").hexdigest(), "source": "test", "license": "test", "tags": []}]))
     for args in (("info", "library:own"), ("resolve", "library:own", "--json")):
         assert json.loads(hwparts(*args, HW_ASSETS_DIR=clone).stdout)["catalog_rev"] == "unknown"
+
+
+def test_changed_file_is_refused_with_the_command_that_restores_it(clone):
+    def resolve():
+        return hwparts("resolve", "library:widget", HW_ASSETS_DIR=clone)
+
+    file = Path(resolve().stdout.strip())
+    file.write_text("second ")
+    refused = resolve()
+    assert refused.returncode == 2 and str(file) in refused.stderr
+    subprocess.run(shlex.split(refused.stderr.split("`")[1]), check=True)
+    assert Path(resolve().stdout.strip()).read_text() == "second"
+    file.unlink()
+    assert Path(resolve().stdout.strip()).read_text() == "second"

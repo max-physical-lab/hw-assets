@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 from tempfile import NamedTemporaryFile
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -75,15 +76,29 @@ def owner(entry_id: str) -> Path:
     return private_root() if any(e["id"] == entry_id for e in _private_load()) else root()
 
 
+def verify(entry: dict) -> Path:
+    """The entry's file in the catalog that owns it, refused unless it is the one recorded there. Fetches nothing."""
+    base = owner(entry["id"])
+    file = base / "library" / entry["file"]
+    if not file.is_file():
+        fault = "is missing"
+    elif (actual := sha256(file)) != entry.get("sha256"):
+        fault = (f"has sha256 {actual}, but its catalog records {entry.get('sha256')} "
+                 "(a deliberate change must record the new one)")
+    else:
+        return file
+    command = shlex.join(["git", "-C", str(base), "checkout", "HEAD", "--", f"library/{entry['file']}"])
+    restore = f"restore it with `{command}`" if (base / ".git").exists() else "put the original file back"
+    raise ValueError(f"{file} {fault}; {restore}")
+
+
 def path(entry_id: str) -> Path:
+    """Local file of an entry, downloaded if needed and proven to be the one its catalog records."""
     entry = get(entry_id)
     base = owner(entry_id)
-    if base == private_root():
-        file = base / "library" / entry["file"]
-        if not file.is_file():
-            raise FileNotFoundError(file)
-        return file
-    return fetch_lfs(base / "library" / entry["file"])
+    if base != private_root():
+        fetch_lfs(base / "library" / entry["file"])
+    return verify(entry)
 
 
 def measure(file: Path) -> dict:
