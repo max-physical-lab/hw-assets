@@ -95,6 +95,21 @@ def test_failed_download_repeats_what_git_lfs_said(upstream, clone):
     assert "git lfs pull" in error and sha256(b"second").hexdigest() in error
 
 
+def test_object_that_was_never_uploaded_arrives_after_the_command_the_refusal_gives(upstream, clone, tmp_path):
+    author = tmp_path / "author"
+    git(tmp_path, "clone", "-q", f"{URL}.git", str(author))
+    assert hwparts("resolve", "library:widget", HW_ASSETS_DIR=author).returncode == 0
+    shutil.rmtree(upstream / ".git/lfs/objects")
+    refused = hwparts("resolve", "library:widget", HW_ASSETS_DIR=clone)
+    commands = [part for part in refused.stderr.split("`") if part.startswith("git lfs push")]
+    assert refused.returncode == 2 and len(commands) == 1, refused.stderr
+    missing = sha256(b"second").hexdigest()
+    assert missing in refused.stderr
+    subprocess.run(shlex.split(commands[0].replace("<id>", missing)), cwd=author, check=True, capture_output=True)
+    found = hwparts("resolve", "library:widget", HW_ASSETS_DIR=clone)
+    assert found.returncode == 0 and Path(found.stdout.strip()).read_text() == "second", found.stderr
+
+
 def test_tree_without_git_history_asks_for_a_clone(clone, tmp_path):
     tree = shutil.copytree(clone, tmp_path / "tree", ignore=shutil.ignore_patterns(".git"))
     result = hwparts("resolve", "library:widget", HW_ASSETS_DIR=tree)
@@ -163,7 +178,38 @@ def test_pin_the_server_does_not_have_leaves_no_cache(installed):
     for _ in range(2):
         result = hwparts("info", "library:widget", **site)
         assert result.returncode == 2 and "git fetch" in result.stderr and "f" * 40 in result.stderr
+        assert f"`git ls-remote {URL}`" in result.stderr and "correct the commit" in result.stderr
     assert os.listdir(os.environ["HW_ASSETS_CACHE"]) == []
+
+
+not_root = pytest.mark.skipif(os.geteuid() == 0, reason="root writes to a read-only folder")
+
+
+@pytest.mark.parametrize("ref", ["library:widget", "library:widget?_fmt=stl", "part:washer"])
+@pytest.mark.parametrize("fault", ["below a file", pytest.param("read-only", marks=not_root)])
+def test_cache_that_cannot_be_written_names_the_setting_that_moves_it(installed, commits, clone, tmp_path, ref, fault):
+    blocked = tmp_path / "blocked"
+    if fault == "read-only":
+        blocked.mkdir(mode=0o500)
+    else:
+        blocked.write_text("")
+        blocked /= "cache"
+    # A checkout keeps only converted and generated files in the cache; an installed hwparts keeps its catalog there too.
+    source = installed(commits[1]) if ref == "library:widget" else {"HW_ASSETS_DIR": clone}
+    refused = hwparts("resolve", ref, HW_ASSETS_CACHE=blocked, **source)
+    assert refused.returncode == 2 and str(blocked) in refused.stderr and "HW_ASSETS_CACHE" in refused.stderr
+
+
+@not_root
+def test_cached_clone_that_cannot_be_written_still_answers_and_names_the_setting(installed, commits):
+    site = installed(commits[1])
+    assert hwparts("info", "library:widget", **site).returncode == 0
+    cached = Path(os.environ["HW_ASSETS_CACHE"]) / f"repo-{commits[1]}"
+    for folder in (cached, cached / ".git"):
+        folder.chmod(0o500)
+    assert hwparts("info", "library:widget", **site).returncode == 0
+    refused = hwparts("resolve", "library:widget", **site)
+    assert refused.returncode == 2 and str(cached) in refused.stderr and "HW_ASSETS_CACHE" in refused.stderr
 
 
 def test_install_without_a_commit_says_how_to_choose_a_catalog(installed, clone):

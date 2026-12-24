@@ -7,7 +7,7 @@ import os
 import subprocess
 from importlib.metadata import distribution
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, TemporaryFile
 
 REPO = "max-physical-lab/hw-assets"
 CACHE = Path(os.environ.get("HW_ASSETS_CACHE", Path.home() / ".cache" / "hw-assets"))
@@ -29,6 +29,16 @@ def _git(repo: Path, *args: str, **extra_env: str) -> str:
     return run.stdout
 
 
+def writable(folder: Path) -> Path:
+    """This folder of the cache, made if it is not there and refused unless a file can be written to it."""
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        TemporaryFile(dir=folder).close()
+    except OSError as e:
+        raise RuntimeError(f"the cache cannot be written: {e}; set HW_ASSETS_CACHE to a folder that can be") from e
+    return folder
+
+
 def root() -> Path:
     """Repo root: $HW_ASSETS_DIR, else the checkout this package lives in (editable install),
     else a cached clone of the commit this package was installed from."""
@@ -46,14 +56,18 @@ def root() -> Path:
                            f"'hwparts @ git+https://github.com/{REPO}@<commit>#subdirectory=parts'")
     clone = CACHE / f"repo-{commit}"
     if not clone.exists():
-        CACHE.mkdir(parents=True, exist_ok=True)
         # Built aside and renamed, so an interrupted download never passes for a catalog.
-        with TemporaryDirectory(dir=CACHE) as folder:
+        with TemporaryDirectory(dir=writable(CACHE)) as folder:
             staged = Path(folder) / "repo"
             staged.mkdir()
             _git(staged, "init", "-q")
             _git(staged, "remote", "add", "origin", origin["url"])
-            _git(staged, "fetch", "-q", "--depth", "1", "origin", commit)
+            try:
+                _git(staged, "fetch", "-q", "--depth", "1", "origin", commit)
+            except RuntimeError as e:
+                raise RuntimeError(f"{e}; if `git ls-remote {origin['url']}` works, that repository does not have the "
+                                   "commit: correct the commit hwparts is pinned to; if it fails too, the address, "
+                                   "the network or your read access is at fault") from e
             _git(staged, "checkout", "-q", commit, GIT_LFS_SKIP_SMUDGE="1")
             try:
                 staged.rename(clone)
@@ -92,10 +106,16 @@ def fetch_lfs(path: Path) -> Path:
     except RuntimeError as e:
         raise RuntimeError(f"{path} has to be fetched and git-lfs is not installed; "
                            "`brew install git-lfs` or `apt install git-lfs`, then retry") from e
+    if r.is_relative_to(CACHE):
+        writable(r)
     # Without this filter `git lfs pull` downloads the object, leaves the pointer in place and exits 0.
     if not _git(r, "config", "--default", "", "--get", "filter.lfs.clean").strip():
         _git(r, "lfs", "install", "--local")
-    _git(r, "lfs", "pull", f"--include={path.relative_to(r)}", "--exclude=")
+    try:
+        _git(r, "lfs", "pull", f"--include={path.relative_to(r)}", "--exclude=")
+    except RuntimeError as e:
+        raise RuntimeError(f"{e}; if the server does not have the object, whoever committed the file has to run "
+                           "`git lfs push --object-id origin <id>` with the id above, in a clone that has it") from e
     if not materialised(path):
         raise RuntimeError(f"{path} is in the catalog but not in the commit checked out in {r}; "
                            "commit the file or correct its catalog entry")

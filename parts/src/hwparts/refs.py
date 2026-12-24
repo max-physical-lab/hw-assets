@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl
 
 from . import library
-from .paths import CACHE
+from .paths import CACHE, writable
 
 
 def parse(ref: str) -> tuple[str, str, dict[str, str]]:
@@ -33,7 +33,7 @@ def resolve(ref: str, fmt: str | None = None) -> Path:
         out = CACHE / "converted" / f"{library.get(name)['sha256'][:16]}.{fmt}"
         if not out.exists():
             from build123d import export_stl, import_step
-            out.parent.mkdir(parents=True, exist_ok=True)
+            writable(out.parent)
             export_stl(import_step(str(src)), str(out))
         return out
     fmt = fmt or "step"
@@ -45,5 +45,5 @@ def resolve(ref: str, fmt: str | None = None) -> Path:
     out = CACHE / "parts" / key / f"{name}.{fmt}"
     if not out.exists():
         r = core.make(name, **params)
-        core.write(r, out.parent, stem=name)
+        core.write(r, writable(out.parent), stem=name)
     return out
