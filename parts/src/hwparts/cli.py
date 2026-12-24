@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 
 from . import library, refs as res
+from .paths import revision
 from .selection import ELECTRONICS, FASTENERS, matches, options
 
 
@@ -48,14 +49,15 @@ def cmd_find(a) -> int:
             raise ValueError("--limit must be positive")
         lib = lib[:limit]
         parts = parts[:limit - len(lib)]
-    data = {"library": lib, "parts": parts}
+    rev = revision(library.root())
+    data = {"catalog_rev": rev, "library": lib, "parts": parts}
     if limit is not None:
         data["total"] = total
     lines = [f"{x['ref']:40s} {x['format']:5s} {x['bbox_mm']}  {x['name']}" for x in lib]
     lines.extend(f"{x['ref']:40s} generator  {x['doc']}" for x in parts)
     if len(lines) < total:
         lines.append(f"Showing {len(lines)} of {total}")
-    out(a, data, "\n".join(lines) or "no match")
+    out(a, data, "\n".join(lines) or f"no match in catalog {rev}")
     return 0 if lib or parts else 1
 
 
@@ -65,7 +67,7 @@ def cmd_info(a) -> int:
         from . import PARTS, core
         data = {"part": name, "doc": PARTS[name].__doc__, "params": core.param_schema(name)}
     else:
-        data = library.get(name)
+        data = {**library.get(name), "catalog_rev": revision(library.owner(name))}
     out(a, data, json.dumps(data, indent=1, ensure_ascii=False))
     return 0
 
@@ -83,7 +85,11 @@ def cmd_make(a) -> int:
 
 def cmd_resolve(a) -> int:
     p = res.resolve(a.ref, a.format)
-    out(a, {"ref": a.ref, "path": str(p)}, str(p))
+    data = {"ref": a.ref, "path": str(p)}
+    scheme, name, _ = res.parse(a.ref)
+    if scheme == "library":
+        data["catalog_rev"] = revision(library.owner(name))
+    out(a, data, str(p))
     return 0
 
 

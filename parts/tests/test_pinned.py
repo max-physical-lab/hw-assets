@@ -105,3 +105,101 @@ def test_entry_whose_file_was_never_committed_is_named(clone):
     catalog.write_text(catalog.read_text().replace("late.step", "absent.step"))
     result = hwparts("resolve", "library:late", HW_ASSETS_DIR=clone)
     assert result.returncode == 2 and "absent.step is in the catalog but not in the commit" in result.stderr
+
+
+@pytest.fixture
+def commits(upstream):
+    return git(upstream, "rev-list", "--reverse", "HEAD").split()
+
+
+@pytest.fixture
+def installed(upstream, tmp_path):
+    """hwparts copied away from any checkout, with the record installers keep of its origin (PEP 610)."""
+    def install(commit=None):
+        site = tmp_path / f"site-{commit}"
+        shutil.copytree(SOURCE, site / "hwparts")
+        info = site / "hwparts-0.dist-info"
+        info.mkdir()
+        (info / "METADATA").write_text("Metadata-Version: 2.1\nName: hwparts\nVersion: 0\n")
+        if commit:
+            (info / "direct_url.json").write_text(json.dumps(
+                {"url": URL, "subdirectory": "parts", "vcs_info": {"vcs": "git", "commit_id": commit}}))
+        return {"PYTHONPATH": site}
+    return install
+
+
+def test_each_pin_answers_from_its_own_commit(installed, commits):
+    old, new = map(installed, commits)
+    for site, commit, text in ((new, commits[1], "second"), (old, commits[0], "first"), (new, commits[1], "second")):
+        found = hwparts("resolve", "library:widget", "--json", **site)
+        assert found.returncode == 0, found.stderr
+        answer = json.loads(found.stdout)
+        assert Path(answer["path"]).read_text() == text and answer["catalog_rev"] == commit
+    assert json.loads(hwparts("info", "library:late", **new).stdout)["catalog_rev"] == commits[1]
+    unknown = hwparts("info", "library:late", **old)
+    assert unknown.returncode == 2 and "library id not found" in unknown.stderr and commits[0] in unknown.stderr
+    empty = hwparts("find", "late", "--library-only", "--json", **old)
+    assert empty.returncode == 1 and json.loads(empty.stdout)["catalog_rev"] == commits[0]
+    assert commits[0] in hwparts("find", "late", "--library-only", **old).stdout
+
+
+def test_first_use_by_several_processes_at_once(installed, commits):
+    subprocess.run(["git", "lfs", "install", "--skip-repo"], check=True, capture_output=True)  # a global LFS filter
+    env = {**os.environ, "PYTHONPATH": str(installed(commits[0])["PYTHONPATH"])}
+    runs = [subprocess.Popen([sys.executable, "-m", "hwparts.cli", "info", "library:widget"], env=env, text=True,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE) for _ in range(6)]
+    for run in runs:
+        out, err = run.communicate()
+        assert run.returncode == 0 and json.loads(out)["catalog_rev"] == commits[0], err
+    cache = Path(os.environ["HW_ASSETS_CACHE"])
+    assert os.listdir(cache) == [f"repo-{commits[0]}"]
+    model = cache / f"repo-{commits[0]}/library/widget.step"
+    assert model.read_text().startswith("version https://git-lfs")  # a model is downloaded only when resolved
+
+
+def test_pin_the_server_does_not_have_leaves_no_cache(installed):
+    site = installed("f" * 40)
+    for _ in range(2):
+        result = hwparts("info", "library:widget", **site)
+        assert result.returncode == 2 and "git fetch" in result.stderr and "f" * 40 in result.stderr
+    assert os.listdir(os.environ["HW_ASSETS_CACHE"]) == []
+
+
+def test_install_without_a_commit_says_how_to_choose_a_catalog(installed, clone):
+    site = installed()
+    refused = hwparts("find", "widget", "--library-only", **site)
+    assert refused.returncode == 2 and "HW_ASSETS_DIR" in refused.stderr
+    assert hwparts("find", "widget", "--library-only", HW_ASSETS_DIR=clone, **site).returncode == 0
+
+
+def test_pinned_catalog_cannot_be_edited(installed, commits):
+    site = installed(commits[1])
+    refused = hwparts("edit", "widget", "--model", "X", **site)
+    assert refused.returncode == 2 and "HW_ASSETS_DIR" in refused.stderr
+    entry = json.loads(hwparts("info", "library:widget", **site).stdout)
+    assert entry["catalog_rev"] == commits[1] and "model" not in entry
+
+
+def test_checkout_reports_its_commit_and_local_edits(upstream, clone, commits):
+    def rev(**env):
+        return json.loads(hwparts("info", "library:widget", **env).stdout)["catalog_rev"]
+
+    assert rev(HW_ASSETS_DIR=clone) == commits[1]
+    (clone / "README.md").write_text("not the catalog")
+    assert rev(HW_ASSETS_DIR=clone) == commits[1]
+    assert hwparts("edit", "widget", "--model", "X", HW_ASSETS_DIR=clone).returncode == 0
+    assert rev(HW_ASSETS_DIR=clone) == f"{commits[1]}-dirty"
+    # An exported tree is not the commit of a repository that happens to surround it.
+    tree = shutil.copytree(clone, upstream / "tree", ignore=shutil.ignore_patterns(".git"))
+    assert rev(HW_ASSETS_DIR=tree) == "unknown"
+
+
+def test_private_entry_does_not_claim_the_public_commit(clone, tmp_path):
+    library = tmp_path / "private/library"
+    library.mkdir(parents=True)
+    (library / "own.step").write_text("own")
+    (library / "catalog.json").write_text(json.dumps([
+        {"id": "own", "name": "own", "file": "own.step", "format": "STEP", "bbox_mm": [1, 1, 1],
+         "sha256": sha256(b"own").hexdigest(), "source": "test", "license": "test", "tags": []}]))
+    for args in (("info", "library:own"), ("resolve", "library:own", "--json")):
+        assert json.loads(hwparts(*args, HW_ASSETS_DIR=clone).stdout)["catalog_rev"] == "unknown"

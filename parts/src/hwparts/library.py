@@ -11,7 +11,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import parse_qs, urlencode, urlsplit
 from pathlib import Path
 
-from .paths import fetch_lfs, root
+from .paths import CACHE, fetch_lfs, revision, root
 
 FORMATS = {".step": "STEP", ".stp": "STEP", ".stl": "STL", ".3mf": "3MF"}
 
@@ -67,17 +67,23 @@ def get(entry_id: str) -> dict:
     for e in load():
         if e["id"] == entry_id:
             return e
-    raise KeyError(f"library id not found: {entry_id!r} (try `hwparts find`)")
+    raise KeyError(f"library id not found: {entry_id!r} in catalog {revision(root())} (try `hwparts find`)")
+
+
+def owner(entry_id: str) -> Path:
+    """Root of the catalog an entry belongs to."""
+    return private_root() if any(e["id"] == entry_id for e in _private_load()) else root()
 
 
 def path(entry_id: str) -> Path:
     entry = get(entry_id)
-    if any(e["id"] == entry_id for e in _private_load()):
-        file = private_root() / "library" / entry["file"]
+    base = owner(entry_id)
+    if base == private_root():
+        file = base / "library" / entry["file"]
         if not file.is_file():
             raise FileNotFoundError(file)
         return file
-    return fetch_lfs(root() / "library" / entry["file"])
+    return fetch_lfs(base / "library" / entry["file"])
 
 
 def measure(file: Path) -> dict:
@@ -111,6 +117,9 @@ def product_link(url: str) -> str:
 
 def _save(entries: list[dict]) -> None:
     target = catalog_path()
+    if target.is_relative_to(CACHE):
+        raise ValueError("the catalog of an installed hwparts is fixed at its commit; "
+                         "set HW_ASSETS_DIR to a clone of hw-assets to change the library")
     data = json.dumps(entries, indent=1, ensure_ascii=False) + "\n"
     with NamedTemporaryFile(dir=target.parent, delete=False) as f:
         tmp = Path(f.name)

@@ -37,7 +37,7 @@ Every `make` validates (solid valid, volume > 0, bbox/length vs spec, part-speci
 
 ## Consuming from another project
 ```bash
-uv add "hwparts @ git+https://github.com/max-physical-lab/hw-assets#subdirectory=parts"
+uv add "hwparts @ git+https://github.com/max-physical-lab/hw-assets@<commit>#subdirectory=parts"
 ```
 ```python
 from hwparts import resolve
@@ -46,7 +46,7 @@ resolve("part:bearing?designation=608&_fmt=stl")  # generated + cached by (part,
 ```
 The machine needs git and git-lfs (`brew install git-lfs` or `apt install git-lfs`). `git lfs install` is not needed first: hwparts sets the filter in a clone that lacks it.
 
-Local dev: `export HW_ASSETS_DIR=~/project/max-physical-lab/hw-assets` (or a `path` dependency; the checkout is auto-detected).
+Local dev: `export HW_ASSETS_DIR=~/project/max-physical-lab/hw-assets` (or an editable `path` dependency; the checkout is auto-detected).
 
 ## Adding things
 - Model from Downloads etc: `hwparts add` (copies into `library/<category>/`, dedupes by sha256, measures bbox). Always give `--source` and `--license`; unknown => say "unverified". Commit + push (LFS patterns in `.gitattributes`).
@@ -104,7 +104,7 @@ jobdesk run --why "Check STEP" -- uv run --project parts hwparts check-step mode
 
 Search with `hwparts find <name or alias> --json`, inspect candidates with `hwparts info library:<id>`, and resolve the selected ID before creating a new model. A component family or processor name alone does not establish an exact board revision. Entries may include `aliases`, `manufacturer`, `model`, `revision`, `description`, `fidelity`, and `limitations`. Fidelity and limitations describe the represented geometry, not a fit guarantee. Source, license and units remain in every catalog entry. If no compatible entry exists, prefer an appropriately licensed vendor or community model, otherwise make a clearly identified approximation and register it for future reuse. The KiCad 3D libraries and PartCAD provide established references for reusable models and metadata.
 
-**Version limitation** (issue #2): a git-pinned installation of the `hwparts` package does not pin the catalog. Outside a checkout, the package reads a separate cached clone of the default branch. For reproducibility, provide an independently checked out `hw-assets` revision through `HW_ASSETS_DIR`, record that commit and the asset SHA-256, and retain Git LFS access. An editable checkout may also change locally, so verify its state when reproducibility matters.
+**Which catalog answers.** A `hwparts` installed from git reads the catalog of the commit it was installed from, so pinning the package pins its parts. The files are kept in `~/.cache/hw-assets/repo-<commit>` and `add` and `edit` refuse to change them. `HW_ASSETS_DIR` or an editable install reads that checkout instead, local edits included. `info`, `find --json` and `resolve --json` report `catalog_rev`: the commit, with `-dirty` when `catalog.json` has local edits, or `unknown` for the private catalog and for a tree without git history. To hand a part over, record its reference, `catalog_rev` and `sha256`.
 
 ## 按規格重用零件
 

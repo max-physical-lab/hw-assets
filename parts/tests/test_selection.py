@@ -41,7 +41,7 @@ def test_identical_requests_reuse_step(tmp_path, monkeypatch):
 def test_find_limit_preserves_total_and_default(capsys):
     assert main(["find", "--json"]) == 0
     all_matches = json.loads(capsys.readouterr().out)
-    assert set(all_matches) == {"library", "parts"}
+    assert set(all_matches) == {"catalog_rev", "library", "parts"}
     n = len(all_matches["library"])
     assert main(["find", "--limit", str(n + 1), "--json"]) == 0
     limited = json.loads(capsys.readouterr().out)

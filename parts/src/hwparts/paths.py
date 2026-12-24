@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
+from importlib.metadata import distribution
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 REPO = "max-physical-lab/hw-assets"
 CACHE = Path(os.environ.get("HW_ASSETS_CACHE", Path.home() / ".cache" / "hw-assets"))
@@ -14,12 +17,12 @@ def _is_root(p: Path) -> bool:
     return (p / "parts" / "pyproject.toml").is_file()
 
 
-def _git(repo: Path, *args: str) -> str:
+def _git(repo: Path, *args: str, **extra_env: str) -> str:
     """Run git on exactly `repo` and return what it printed; a failure carries git's own words."""
     repo = repo.resolve()
     # A git hook exports the repository it runs in, and git searches parent folders: both would answer for another repo.
     env = {k: v for k, v in os.environ.items() if k not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE")}
-    env["GIT_CEILING_DIRECTORIES"] = str(repo.parent)
+    env |= {"GIT_CEILING_DIRECTORIES": str(repo.parent), **extra_env}
     run = subprocess.run(["git", "-C", str(repo), *args], env=env, capture_output=True, text=True)
     if run.returncode:
         raise RuntimeError(f"`git {' '.join(args)}` in {repo} failed: {(run.stderr or run.stdout).strip()}")
@@ -27,22 +30,46 @@ def _git(repo: Path, *args: str) -> str:
 
 
 def root() -> Path:
-    """Repo root: $HW_ASSETS_DIR, else the checkout this package lives in
-    (path/editable install), else a lazy clone in the cache dir."""
+    """Repo root: $HW_ASSETS_DIR, else the checkout this package lives in (editable install),
+    else a cached clone of the commit this package was installed from."""
     env = os.environ.get("HW_ASSETS_DIR")
     if env:
         return Path(env).expanduser()
     here = Path(__file__).resolve().parents[3]
     if _is_root(here):
         return here
-    clone = CACHE / "repo"
+    origin = json.loads(distribution("hwparts").read_text("direct_url.json") or "{}")
+    commit = origin.get("vcs_info", {}).get("commit_id")
+    if not commit:
+        raise RuntimeError("this hwparts was not installed from a git commit, so it has no catalog of its own; set "
+                           "HW_ASSETS_DIR to a clone of hw-assets, or install "
+                           f"'hwparts @ git+https://github.com/{REPO}@<commit>#subdirectory=parts'")
+    clone = CACHE / f"repo-{commit}"
     if not clone.exists():
-        clone.parent.mkdir(parents=True, exist_ok=True)
-        env2 = {**os.environ, "GIT_LFS_SKIP_SMUDGE": "1"}
-        subprocess.run(["git", "clone", "-q", "--depth", "1", f"https://github.com/{REPO}.git", str(clone)],
-                       check=True, env=env2)
-        subprocess.run(["git", "lfs", "install", "--local"], cwd=clone, check=True, stdout=subprocess.DEVNULL)
+        CACHE.mkdir(parents=True, exist_ok=True)
+        # Built aside and renamed, so an interrupted download never passes for a catalog.
+        with TemporaryDirectory(dir=CACHE) as folder:
+            staged = Path(folder) / "repo"
+            staged.mkdir()
+            _git(staged, "init", "-q")
+            _git(staged, "remote", "add", "origin", origin["url"])
+            _git(staged, "fetch", "-q", "--depth", "1", "origin", commit)
+            _git(staged, "checkout", "-q", commit, GIT_LFS_SKIP_SMUDGE="1")
+            try:
+                staged.rename(clone)
+            except OSError:
+                if not clone.exists():  # else another process finished the same commit first
+                    raise
     return clone
+
+
+def revision(base: Path) -> str:
+    """The commit `base` has checked out, with `-dirty` when its catalog.json differs; `unknown` without git history."""
+    try:
+        edited = _git(base, "status", "--porcelain", "--", "library/catalog.json")
+        return _git(base, "rev-parse", "HEAD").strip() + ("-dirty" if edited else "")
+    except (OSError, RuntimeError):
+        return "unknown"
 
 
 def _materialised(path: Path) -> bool:
