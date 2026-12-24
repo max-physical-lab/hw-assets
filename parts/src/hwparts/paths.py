@@ -72,7 +72,7 @@ def revision(base: Path) -> str:
         return "unknown"
 
 
-def _materialised(path: Path) -> bool:
+def materialised(path: Path) -> bool:
     if not path.is_file():
         return False
     with path.open("rb") as stream:
@@ -81,7 +81,7 @@ def _materialised(path: Path) -> bool:
 
 def fetch_lfs(path: Path) -> Path:
     """Make sure an LFS-tracked file is materialised (no-op if it already is)."""
-    if _materialised(path):
+    if materialised(path):
         return path
     r = root()
     if not (r / ".git").exists():
@@ -96,7 +96,7 @@ def fetch_lfs(path: Path) -> Path:
     if not _git(r, "config", "--default", "", "--get", "filter.lfs.clean").strip():
         _git(r, "lfs", "install", "--local")
     _git(r, "lfs", "pull", f"--include={path.relative_to(r)}", "--exclude=")
-    if not _materialised(path):
+    if not materialised(path):
         raise RuntimeError(f"{path} is in the catalog but not in the commit checked out in {r}; "
                            "commit the file or correct its catalog entry")
     return path

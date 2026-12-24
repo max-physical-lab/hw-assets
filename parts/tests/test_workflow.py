@@ -10,6 +10,7 @@ from hwparts.cli import main
 @pytest.fixture
 def catalog(tmp_path, monkeypatch):
     monkeypatch.setattr(library, "root", lambda: tmp_path)
+    monkeypatch.setenv("HW_ASSETS_PRIVATE_DIR", str(tmp_path / "private"))
     monkeypatch.setattr(library, "measure", lambda _: {"bbox_mm": [1, 2, 3], "solids": 1})
     for key in ("open", "closed"):
         src = tmp_path / f"{key}.step"

@@ -86,7 +86,7 @@ jobdesk catalog
 
 ### 本機私有模型
 
-查找與引用會同時讀公開目錄和 `~/.local/share/hw-assets-private/library/catalog.json`。可用 `HW_ASSETS_PRIVATE_DIR` 指向另一個私有目錄。兩邊 ID 重複時會停止，避免引用到錯誤模型。私有檔案不會隨 Git 同步。
+查找、引用與整庫檢查會同時讀公開目錄和 `~/.local/share/hw-assets-private/library/catalog.json`，檔案從該筆資料所屬的目錄讀取。可用 `HW_ASSETS_PRIVATE_DIR` 指向另一個私有目錄。兩邊 ID 重複時會停止，避免引用到錯誤模型。私有檔案不會隨 Git 同步。
 
 建立或編輯私有目錄時，僅在該次指令設定 `HW_ASSETS_DIR` 指向私有根目錄，並將 `HW_ASSETS_PRIVATE_DIR` 指向不存在的目錄。這樣寫入會使用私有 catalog，查找與引用時則移除這兩個設定。私有根目錄應限制為本人可讀寫。打包私有模型會產生含該模型的 ZIP，分享前須確認授權。
 

@@ -161,6 +161,34 @@ def test_private_catalog_is_read_without_changing_public_catalog(two_catalogs):
         library.load()
 
 
+def test_check_looks_in_the_catalog_that_owns_each_entry(two_catalogs, monkeypatch, capsys):
+    from hwparts import core
+    from hwparts.cli import main
+
+    def check(*args):
+        code = main(["check", "--json", *args])
+        captured = capsys.readouterr()
+        return code, json.loads(captured.out)["problems"] if captured.out else captured.err
+
+    monkeypatch.setattr(core, "PARTS", {})
+    public, private = two_catalogs
+    assert check() == check("--deep") == (0, [])
+    models = public / "library/public-part.step", private / "library/private-part.step"
+    for model in models:
+        model.write_text("changed")
+    assert check() == (0, [])
+    code, problems = check("--deep")
+    assert code == 1 and [p.split(" ")[:2] for p in problems] == [[f"{m.stem}:", str(m)] for m in models]
+    models[0].write_text("version https://git-lfs.github.com/spec/v1")
+    models[1].unlink()
+    assert check()[1] == [p for p in check("--deep")[1] if "private-part" in p]
+    pointer, missing = check("--deep")[1]
+    assert "Git LFS pointer" in pointer and "is missing" in missing
+    (private / "library/catalog.json").write_text((public / "library/catalog.json").read_text())
+    code, error = check()
+    assert code == 2 and "duplicate library IDs" in error and "public-part" in error
+
+
 @pytest.mark.parametrize("query", ["", "?_fmt=stl"])
 def test_changed_model_is_neither_returned_nor_converted(query, tmp_path, monkeypatch):
     source = library.path("bearing-608zz-vendor")

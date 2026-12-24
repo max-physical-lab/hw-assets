@@ -12,7 +12,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import parse_qs, urlencode, urlsplit
 from pathlib import Path
 
-from .paths import CACHE, fetch_lfs, revision, root
+from .paths import CACHE, fetch_lfs, materialised, revision, root
 
 FORMATS = {".step": "STEP", ".stp": "STEP", ".stl": "STL", ".3mf": "3MF"}
 
@@ -36,8 +36,8 @@ def _private_load() -> list[dict]:
 
 def load() -> list[dict]:
     public, private = _public_load(), _private_load()
-    if {e["id"] for e in public} & {e["id"] for e in private}:
-        raise ValueError("duplicate library IDs in public and private catalogs")
+    if repeated := {e["id"] for e in public} & {e["id"] for e in private}:
+        raise ValueError(f"duplicate library IDs in public and private catalogs: {', '.join(sorted(repeated))}")
     return public + private
 
 
@@ -76,17 +76,21 @@ def owner(entry_id: str) -> Path:
     return private_root() if any(e["id"] == entry_id for e in _private_load()) else root()
 
 
-def verify(entry: dict) -> Path:
-    """The entry's file in the catalog that owns it, refused unless it is the one recorded there. Fetches nothing."""
+def verify(entry: dict, content: bool = True) -> Path:
+    """The entry's file in the catalog that owns it, refused unless it is there and, with `content`, is the one
+    recorded. Fetches nothing."""
     base = owner(entry["id"])
     file = base / "library" / entry["file"]
     if not file.is_file():
         fault = "is missing"
-    elif (actual := sha256(file)) != entry.get("sha256"):
+    elif not content or (actual := sha256(file)) == entry.get("sha256"):
+        return file
+    elif not materialised(file):
+        raise ValueError(f"{file} holds only its Git LFS pointer; "
+                         "`git lfs install --local && git lfs pull` in a clone of hw-assets fetches every model")
+    else:
         fault = (f"has sha256 {actual}, but its catalog records {entry.get('sha256')} "
                  "(a deliberate change must record the new one)")
-    else:
-        return file
     command = shlex.join(["git", "-C", str(base), "checkout", "HEAD", "--", f"library/{entry['file']}"])
     restore = f"restore it with `{command}`" if (base / ".git").exists() else "put the original file back"
     raise ValueError(f"{file} {fault}; {restore}")

@@ -133,8 +133,7 @@ def cmd_add(a) -> int:
 
 def cmd_check(a) -> int:
     """Library integrity (files, sha256, unique ids/hashes) + every part builds with defaults."""
-    problems, r = [], library.root()
-    cat = library.load()
+    problems, cat = [], library.load()
     for e in cat:
         if "product_url" in e:
             try:
@@ -142,11 +141,10 @@ def cmd_check(a) -> int:
                     problems.append(f"{e['id']}: use canonical product_url")
             except ValueError as exc:
                 problems.append(f"{e['id']}: {exc}")
-        f = r / "library" / e["file"]
-        if not f.is_file():
-            problems.append(f"{e['id']}: missing {e['file']}")
-        elif a.deep and library.sha256(f) != e["sha256"]:
-            problems.append(f"{e['id']}: sha256 mismatch")
+        try:
+            library.verify(e, content=a.deep)
+        except ValueError as exc:
+            problems.append(f"{e['id']}: {exc}")
     for key in ("id", "sha256"):
         seen = [e[key] for e in cat]
         problems += [f"duplicate {key}: {v}" for v in {v for v in seen if seen.count(v) > 1}]
