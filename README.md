@@ -44,6 +44,8 @@ from hwparts import resolve
 resolve("library:motor-nema17-17hd40")            # Path (LFS file fetched on demand into ~/.cache/hw-assets)
 resolve("part:bearing?designation=608&_fmt=stl")  # generated + cached by (part, params, version)
 ```
+The machine needs git and git-lfs (`brew install git-lfs` or `apt install git-lfs`). `git lfs install` is not needed first: hwparts sets the filter in a clone that lacks it.
+
 Local dev: `export HW_ASSETS_DIR=~/project/max-physical-lab/hw-assets` (or a `path` dependency; the checkout is auto-detected).
 
 ## Adding things
