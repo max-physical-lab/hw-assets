@@ -152,6 +152,8 @@ def _refuse_cut_short(file: Path, out: Path, fmt: str) -> None:
 
 def write(r: Result, out_dir: Path, stem: str | None = None, formats: tuple[str, ...] = ("step", "stl")) -> dict[str, str]:
     """Export STEP/STL (+extras) and the JSON spec; returns {kind: path}."""
+    if unknown := set(formats) - {"step", "stl"}:
+        raise ValueError(f"cannot write {', '.join(sorted(unknown))}; available: step, stl")
     if not r.ok:
         bad = [c["name"] for c in r.spec["checks"] if not c["ok"]]
         raise RuntimeError(f"{r.part}: validity checks failed: {bad}")

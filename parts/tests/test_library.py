@@ -61,6 +61,14 @@ def test_format_that_cannot_be_delivered_is_refused_before_anything_is_built(ref
     assert not (tmp_path / "cache").exists()
 
 
+def test_make_writes_nothing_when_one_format_is_unknown(tmp_path):
+    from hwparts import core
+
+    with pytest.raises(ValueError, match="cannot write obj; available: step, stl"):
+        core.write(core.make("washer"), tmp_path / "out", formats=("step", "obj"))
+    assert not (tmp_path / "out").exists()
+
+
 @pytest.mark.parametrize("fmt", ["stl", "step"])
 def test_export_cut_short_is_refused_and_leaves_nothing(fmt, tmp_path, monkeypatch):
     from build123d import Box
