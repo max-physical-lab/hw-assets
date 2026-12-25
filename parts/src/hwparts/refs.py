@@ -28,9 +28,13 @@ def parse(ref: str) -> tuple[str, str, dict[str, str]]:
 def resolve(ref: str, fmt: str | None = None) -> Path:
     scheme, name, q = parse(ref)
     fmt = (q.pop("_fmt", None) or fmt)
+    source = library.get(name)["format"].lower() if scheme == "library" else None
+    offered = ("stl",) if source == "stl" else ("step", "stl")  # a mesh cannot be turned back into STEP
+    if fmt not in (None, *offered):
+        raise ValueError(f"{ref!r} cannot be delivered as {fmt!r}; available: {', '.join(offered)}")
     if scheme == "library":
         src = library.path(name)
-        if fmt in (None, library.get(name)["format"].lower()):
+        if fmt in (None, source):
             return src
         out = CACHE / "converted" / f"{library.get(name)['sha256'][:16]}-{fingerprint()[:16]}.{fmt}"
         if not out.exists():

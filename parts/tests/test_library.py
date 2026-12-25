@@ -49,6 +49,18 @@ def test_resolve_library_and_part(tmp_path, monkeypatch):
         resolve.resolve("foo:bar")
 
 
+@pytest.mark.parametrize("ref, offered", [
+    ("part:washer?_fmt=obj", "step, stl"),
+    ("library:bearing-608zz-vendor?_fmt=obj", "step, stl"),
+    ("library:nikon-p900-body?_fmt=step", "stl"),
+])
+def test_format_that_cannot_be_delivered_is_refused_before_anything_is_built(ref, offered, tmp_path, monkeypatch):
+    monkeypatch.setattr(resolve, "CACHE", tmp_path / "cache")
+    with pytest.raises(ValueError, match=f"available: {offered}$"):
+        resolve.resolve(ref)
+    assert not (tmp_path / "cache").exists()
+
+
 def test_cli_find_json():
     out = subprocess.run([sys.executable, "-m", "hwparts.cli", "find", "--json", "bearing"], capture_output=True,
                          text=True, check=True).stdout
