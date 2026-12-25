@@ -61,6 +61,25 @@ def test_format_that_cannot_be_delivered_is_refused_before_anything_is_built(ref
     assert not (tmp_path / "cache").exists()
 
 
+@pytest.mark.parametrize("fmt", ["stl", "step"])
+def test_export_cut_short_is_refused_and_leaves_nothing(fmt, tmp_path, monkeypatch):
+    from build123d import Box
+    from hwparts import core
+
+    real = getattr(core, f"export_{fmt}")
+
+    def disk_fills(shape, path):
+        assert real(shape, path)
+        with open(path, "r+b") as stream:
+            stream.truncate(stream.seek(0, 2) - 40)
+        return True  # as OCCT does when only its last write fails
+
+    monkeypatch.setattr(core, f"export_{fmt}", disk_fills)
+    with pytest.raises(RuntimeError, match=f"box.{fmt} could not be written whole"):
+        core.export(Box(1, 1, 1), tmp_path / f"box.{fmt}", fmt)
+    assert not list(tmp_path.iterdir())
+
+
 def test_cli_find_json():
     out = subprocess.run([sys.executable, "-m", "hwparts.cli", "find", "--json", "bearing"], capture_output=True,
                          text=True, check=True).stdout

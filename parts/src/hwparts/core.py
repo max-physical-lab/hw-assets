@@ -132,6 +132,22 @@ def export(shape: Any, out: Path, fmt: str) -> None:
     with staged(out) as tmp:
         if not (export_step if fmt == "step" else export_stl)(shape, str(tmp)):
             raise RuntimeError(f"{out} could not be written")
+        _refuse_cut_short(tmp, out, fmt)
+
+
+def _refuse_cut_short(file: Path, out: Path, fmt: str) -> None:
+    # OCCT reports success when the last buffered write fails on a full disk, so the file itself has to prove it is whole.
+    size = file.stat().st_size
+    with file.open("rb") as stream:
+        if fmt == "stl":  # binary: 80-byte header, triangle count, 50 bytes per triangle
+            need = 84 + 50 * int.from_bytes(stream.read(84)[80:], "little")
+            fault = None if size == need else f"it has {size} bytes and its header calls for {need}"
+        else:
+            stream.seek(max(0, size - 64))
+            whole = stream.read().rstrip().endswith(b"END-ISO-10303-21;")
+            fault = None if whole else f"it stops after {size} bytes without END-ISO-10303-21;"
+    if fault:
+        raise RuntimeError(f"{out} could not be written whole: {fault}; is the disk full?")
 
 
 def write(r: Result, out_dir: Path, stem: str | None = None, formats: tuple[str, ...] = ("step", "stl")) -> dict[str, str]:
